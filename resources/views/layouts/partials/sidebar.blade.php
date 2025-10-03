@@ -35,7 +35,7 @@
           </svg>
         </span>
       </span>
-      <span class="app-brand-text demo menu-text fw-semibold ms-2">PPSI 25.1</span>
+      <span class="app-brand-text demo menu-text fw-semibold ms-2">Telepacs</span>
     </a>
 
     <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
@@ -55,7 +55,7 @@
     </li>
 
     <li class="menu-item">
-      <a href="#!" class="menu-link">
+      <a href="{{ route('users.index') }}" class="menu-link">
         <i class="menu-icon tf-icons mdi mdi-dots-horizontal"></i>
         <div data-i18n="Users Management">Users Management</div>
       </a>
@@ -64,7 +64,7 @@
     <li class="menu-item">
       <a href="#!" class="menu-link">
         <i class="menu-icon tf-icons mdi mdi-dots-horizontal"></i>
-        <div data-i18n="Patient DICOM">Patient DICOM</div>
+        <div data-i18n="Patients DICOM">Patients DICOM</div>
       </a>
     </li>
 
@@ -81,7 +81,7 @@
         </li>
         <li class="menu-item">
           <a href="#!" class="menu-link">
-            <div data-i18n="PACS Connection">PACS Connection</div>
+            <div data-i18n="PACS Register">PACS Register</div>
           </a>
         </li>
       </ul>
