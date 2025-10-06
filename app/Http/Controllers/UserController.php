@@ -18,16 +18,8 @@ class UserController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $query = User::select(['id', 'name', 'email', 'phone', 'created_at', 'is_active']);
-
+            $query = User::select(['id', 'name', 'phone', 'email', 'is_active', 'created_at']);
             return DataTables::of($query)
-                ->addColumn('status', function ($row) {
-                    return $row->is_active ? 'Active' : 'Inactive';
-                })
-                ->addColumn('actions', function ($row) {
-                    return view('users.partials.actions', compact('row'))->render();
-                })
-                ->rawColumns(['actions'])
                 ->make(true);
         }
         return view('users.index');
