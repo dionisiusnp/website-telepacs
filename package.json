@@ -20,7 +20,7 @@
     },
     "dependencies": {
         "datatables.net": "^2.3.4",
-        "datatables.net-bs5": "^2.3.4",
+        "datatables.net-responsive": "^3.0.7",
         "jquery": "^3.7.1"
     }
 }

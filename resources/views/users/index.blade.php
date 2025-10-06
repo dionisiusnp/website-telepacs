@@ -156,5 +156,4 @@
         var dataUrl = "{{ route('users.index') }}";
         var formAdd = "{{ route('users.create') }}";
     </script>
-    <script src="{{ asset('assets/js/users/data-table.js') }}"></script>
 @endpush
