@@ -47,7 +47,7 @@ $(function () {
 
   if (dt_product_table.length) {
     var dt_products = dt_product_table.DataTable({
-      ajax: assetsPath + 'json/ecommerce-product-list.json', // JSON file to add data
+      ajax: window.jsonUrl,
       columns: [
         // columns according to JSON
         { data: 'id' },
@@ -100,7 +100,7 @@ $(function () {
               var $output =
                 '<img src="' +
                 assetsPath +
-                'img/ecommerce-images/' +
+                '/img/ecommerce-images/' +
                 $image +
                 '" alt="Product-' +
                 $id +

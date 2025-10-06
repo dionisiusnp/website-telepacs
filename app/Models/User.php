@@ -3,6 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -21,6 +23,10 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'phone',
+        'birth_date',
+        'gender',
+        'is_active',
     ];
 
     /**
@@ -45,4 +51,18 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function getCreatedAtFormattedAttribute(): string
+  {
+    return Carbon::parse($this->attributes['created_at'])
+      ->locale('id')
+      ->translatedFormat("d F Y H:i");
+  }
+
+  public function getUpdatedAtFormattedAttribute(): string
+  {
+    return Carbon::parse($this->attributes['updated_at'])
+      ->locale('id')
+      ->translatedFormat("d F Y H:i");
+  }
 }
