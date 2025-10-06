@@ -23,26 +23,23 @@ $(function () {
     statusObj = {
       1: { title: 'Active', class: 'bg-label-success' },
       0: { title: 'InActive', class: 'bg-label-danger' }
-    },
-    stockObj = {
-      0: { title: 'Out_of_Stock' },
-      1: { title: 'In_Stock' }
     };
 
   // E-commerce Products datatable
 
   if (dt_product_table.length) {
     var dt_products = dt_product_table.DataTable({
-      ajax: window.jsonUrl,
+      processing: true,
+      serverSide: true,
+      ajax: dataUrl,
       columns: [
         // columns according to JSON
         { data: 'id' },
         { data: 'id' },
         { data: 'name' },
         { data: 'email' },
-        { data: 'stock' },
         { data: 'created_at' },
-        { data: 'status' },
+        { data: 'is_active' },
         { data: '' }
       ],
       columnDefs: [
@@ -129,43 +126,8 @@ $(function () {
           }
         },
         {
-          // Stock
-          targets: 4,
-          orderable: false,
-          responsivePriority: 3,
-          render: function (data, type, full, meta) {
-            var $stock = full['stock'];
-            var stockSwitchObj = {
-              Out_of_Stock:
-                '<label class="switch switch-primary switch-sm">' +
-                '<input type="checkbox" class="switch-input" id="switch">' +
-                '<span class="switch-toggle-slider">' +
-                '<span class="switch-off">' +
-                '</span>' +
-                '</span>' +
-                '</label>',
-              In_Stock:
-                '<label class="switch switch-primary switch-sm">' +
-                '<input type="checkbox" class="switch-input" checked="">' +
-                '<span class="switch-toggle-slider">' +
-                '<span class="switch-on">' +
-                '</span>' +
-                '</span>' +
-                '</label>'
-            };
-            return (
-              "<span class='text-truncate'>" +
-              stockSwitchObj[stockObj[$stock].title] +
-              '<span class="d-none">' +
-              stockObj[$stock].title +
-              '</span>' +
-              '</span>'
-            );
-          }
-        },
-        {
           // created_at
-          targets: 5,
+          targets: 4,
           render: function (data, type, full, meta) {
             var $created_at = full['created_at'];
 
@@ -176,7 +138,7 @@ $(function () {
           // Status
           targets: -2,
           render: function (data, type, full, meta) {
-            var $status = full['status'];
+            var $status = full['is_active'];
 
             return (
               '<span class="badge ' +
@@ -194,13 +156,16 @@ $(function () {
           searchable: false,
           orderable: false,
           render: function (data, type, full, meta) {
+            var editUrl = '/users/' + full.id + '/edit';
+            var toggleUrl = '/users/' + full.id + '/status';
+            var viewUrl = '/users/' + full.id;
             return (
               '<div class="d-inline-block text-nowrap">' +
-              '<button class="btn btn-sm btn-icon"><i class="mdi mdi-pencil-outline"></i></button>' +
+              '<a href="'+editUrl+'" class="btn btn-sm btn-icon"><i class="mdi mdi-pencil-outline"></i></a>' +
               '<button class="btn btn-sm btn-icon dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="mdi mdi-dots-vertical me-2"></i></button>' +
               '<div class="dropdown-menu dropdown-menu-end m-0">' +
-              '<a href="javascript:0;" class="dropdown-item">View</a>' +
-              '<a href="javascript:0;" class="dropdown-item">Suspend</a>' +
+              '<a href="'+toggleUrl+'" class="dropdown-item">' + (full.is_active ? "InActive" : "Active") + '</a>' +
+              '<a href="'+viewUrl+'" class="dropdown-item">Detail</a>' +
               '</div>' +
               '</div>'
             );
@@ -217,7 +182,7 @@ $(function () {
         '<"col-sm-12 col-md-6"i>' +
         '<"col-sm-12 col-md-6"p>' +
         '>',
-      lengthMenu: [7, 10, 20, 50, 70, 100], //for length of menu
+      lengthMenu: [5, 10, 20, 50, 70, 100], //for length of menu
       language: {
         sLengthMenu: '_MENU_',
         search: '',

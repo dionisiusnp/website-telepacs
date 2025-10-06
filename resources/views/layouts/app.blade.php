@@ -112,6 +112,7 @@
         window.assetsPath = "{{ asset('assets') }}";
   </script>
 
+  @vite(['resources/js/app.js'])
   <!-- Page JS -->
   @stack('scripts')
 

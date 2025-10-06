@@ -44,7 +44,7 @@ class UserService
             ->when($search, function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('name', 'LIKE', "%{$search}%")
-                        ->orWhere('email', 'LIKE', "%{$search}%");
+                        ->orWhere('phone', 'LIKE', "%{$search}%");
                 });
             })
             ->when(isset($isActive), fn($query) => $query->where('is_active', $isActive))

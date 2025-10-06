@@ -129,8 +129,8 @@
             <h5 class="card-title">Filter</h5>
             <div class="d-flex justify-content-between align-items-center row py-3 gap-3 gap-md-0">
                 <div class="col-md-4 product_status"></div>
-                <div class="col-md-4 product_category"></div>
-                <div class="col-md-4 product_stock"></div>
+                {{-- <div class="col-md-4 product_category"></div>
+                <div class="col-md-4 product_stock"></div> --}}
             </div>
         </div>
         <div class="card-datatable table-responsive">
@@ -141,9 +141,8 @@
                         <th></th>
                         <th>name</th>
                         <th>email</th>
-                        <th>status</th>
                         <th>created at</th>
-                        <th>actions</th>
+                        <th>status</th>
                         <th>actions</th>
                     </tr>
                 </thead>
@@ -153,9 +152,9 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/js/users/data-table.js') }}"></script>
     <script>
-        window.jsonUrl = "{{ asset('assets/js/users/users.json') }}";
+        var dataUrl = "{{ route('users.index') }}";
         var formAdd = "{{ route('users.create') }}";
     </script>
+    <script src="{{ asset('assets/js/users/data-table.js') }}"></script>
 @endpush

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Services\UserService;
 use Illuminate\Http\Request;
+use Yajra\DataTables\Facades\DataTables;
 
 class UserController extends Controller
 {
@@ -14,8 +15,21 @@ class UserController extends Controller
     {
         $this->userService = $userService;
     }
-    public function index()
+    public function index(Request $request)
     {
+        if ($request->ajax()) {
+            $query = User::select(['id', 'name', 'email', 'phone', 'created_at', 'is_active']);
+
+            return DataTables::of($query)
+                ->addColumn('status', function ($row) {
+                    return $row->is_active ? 'Active' : 'Inactive';
+                })
+                ->addColumn('actions', function ($row) {
+                    return view('users.partials.actions', compact('row'))->render();
+                })
+                ->rawColumns(['actions'])
+                ->make(true);
+        }
         return view('users.index');
     }
 
@@ -66,10 +80,10 @@ class UserController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, User $users)
+    public function update(Request $request, User $user)
     {
         try {
-            $user = $this->userService->update($request->toArray(), $users);
+            $user = $this->userService->update($request->toArray(), $user);
             return response()->json([
                 'success' => true,
                 'message' => 'Data berhasil diubah',
@@ -86,10 +100,10 @@ class UserController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(User $users)
+    public function destroy(User $user)
     {
         try {
-            $this->userService->destroy($users);
+            $this->userService->destroy($user);
             return response()->json([
                 'success' => true,
                 'message' => 'Data berhasil dihapus',
@@ -102,10 +116,10 @@ class UserController extends Controller
         }
     }
 
-    public function toggleStatus(User $users)
+    public function toggleStatus(User $user)
     {
         try {
-            $this->userService->isActive($users);
+            $this->userService->isActive($user);
             return redirect()->route('users.index');
         } catch (\Throwable $th) {
             return response()->json([

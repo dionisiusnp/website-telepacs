@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('select_endpoint')->nullable();
             $table->string('select_label')->nullable();
             $table->string('select_type')->nullable();
+            $table->string('placeholder')->nullable();
             $table->text('default_value')->nullable();
             $table->text('current_value')->nullable();
             $table->timestamps();
