@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('patient_dicoms', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('phone')->nullable();
+            $table->boolean('is_active')->default(true);
         });
     }
 
@@ -22,6 +22,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('patient_dicoms');
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn(['phone', 'is_active']);
+        });
     }
 };

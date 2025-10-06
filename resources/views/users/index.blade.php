@@ -4,7 +4,7 @@
 
 @section('content')
     <h4 class="py-3 mb-4"><span class="text-muted fw-light">Telepacs /</span> Users List</h4>
-    <div class="card mb-4">
+    {{-- <div class="card mb-4">
         <div class="card-widget-separator-wrapper">
             <div class="card-body card-widget-separator">
                 <div class="row gy-4 gy-sm-1">
@@ -78,6 +78,49 @@
                 </div>
             </div>
         </div>
+    </div> --}}
+    <div class="card mb-4">
+        <div class="card-widget-separator-wrapper">
+            <div class="card-body card-widget-separator">
+                <div class="row gy-4 gy-sm-1">
+                    <div class="col-sm-12 col-lg-6">
+                        <div class="d-flex justify-content-between align-items-start card-widget-1 border-end pb-3 pb-sm-0">
+                            <div>
+                                <p class="mb-2">Active Users</p>
+                                <h4 class="mb-2">5</h4>
+                                {{-- <p class="mb-0">
+                                    <span class="text-muted me-2">5k orders</span><span
+                                        class="badge rounded-pill bg-label-success">+5.7%</span>
+                                </p> --}}
+                            </div>
+                            <div class="avatar me-sm-4">
+                                <span class="avatar-initial rounded bg-label-secondary">
+                                    <i class="mdi mdi-account-box-outline mdi-24px"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <hr class="d-none d-sm-block d-lg-none me-4" />
+                    </div>
+                    <div class="col-sm-12 col-lg-6">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="mb-2">InActive Users</p>
+                                <h4 class="mb-2">0</h4>
+                                {{-- <p class="mb-0">
+                                    <span class="text-muted me-2">150 orders</span><span
+                                        class="badge rounded-pill bg-label-danger">-3.5%</span>
+                                </p> --}}
+                            </div>
+                            <div class="avatar me-sm-4">
+                                <span class="avatar-initial rounded bg-label-secondary">
+                                    <i class="mdi mdi-account-box-outline mdi-24px"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Product List Table -->
@@ -96,19 +139,23 @@
                     <tr>
                         <th></th>
                         <th></th>
-                        <th>product</th>
-                        <th>category</th>
-                        <th>stock</th>
-                        <th>sku</th>
-                        <th>price</th>
-                        <th>qty</th>
+                        <th>name</th>
+                        <th>email</th>
                         <th>status</th>
+                        <th>created at</th>
+                        <th>actions</th>
                         <th>actions</th>
                     </tr>
                 </thead>
             </table>
         </div>
     </div>
-
-    <script src="{{ asset('template-js/app-ecommerce-product-list.js') }}"></script>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('assets/js/users/data-table.js') }}"></script>
+    <script>
+        window.jsonUrl = "{{ asset('assets/js/users/users.json') }}";
+        var formAdd = "{{ route('users.create') }}";
+    </script>
+@endpush

@@ -1,0 +1,54 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "name": "iPhone 14 Pro",
+      "email": "dionisiusn1@gmail.com",
+      "stock": 1,
+      "created_at": "5 Oktober 2025",
+      "status": 1,
+      "image": "product-1.png",
+      "phone": "085708251737"
+    },
+    {
+      "id": 2,
+      "name": "Echo Dot (4th Gen)",
+      "email": "dionisiusn1@gmail.com",
+      "stock": 0,
+      "created_at": "5 Oktober 2025",
+      "status": 0,
+      "image": "product-2.png",
+      "phone": "085708251737"
+    },
+    {
+      "id": 3,
+      "name": "Dohioue Wall Clock",
+      "email": "dionisiusn1@gmail.com",
+      "stock": 0,
+      "created_at": "5 Oktober 2025",
+      "status": 0,
+      "image": "product-3.png",
+      "phone": "085708251737"
+    },
+    {
+      "id": 4,
+      "name": "INZCOU Running Shoes",
+      "email": "dionisiusn1@gmail.com",
+      "stock": 0,
+      "created_at": "5 Oktober 2025",
+      "status": 1,
+      "image": "product-4.png",
+      "phone": "085708251737"
+    },
+    {
+      "id": 5,
+      "name": "Apple Watch Series 7",
+      "email": "dionisiusn1@gmail.com",
+      "stock": 0,
+      "created_at": "5 Oktober 2025",
+      "status": 1,
+      "image": "product-5.png",
+      "phone": "085708251737"
+    }
+  ]
+}

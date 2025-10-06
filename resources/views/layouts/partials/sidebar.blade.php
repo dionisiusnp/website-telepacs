@@ -47,14 +47,14 @@
 
   <ul class="menu-inner py-1">
     <!-- Page -->
-    <li class="menu-item active">
+    <li class="menu-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
       <a href="{{ route('dashboard') }}" class="menu-link">
         <i class="menu-icon tf-icons mdi mdi-dots-horizontal"></i>
         <div data-i18n="Dashboard">Dashboard</div>
       </a>
     </li>
 
-    <li class="menu-item">
+    <li class="menu-item {{ request()->routeIs('users.index') ? 'active' : '' }}">
       <a href="{{ route('users.index') }}" class="menu-link">
         <i class="menu-icon tf-icons mdi mdi-dots-horizontal"></i>
         <div data-i18n="Users Management">Users Management</div>

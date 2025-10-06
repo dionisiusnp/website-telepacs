@@ -20,6 +20,8 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/dashboard', [DashboardController::class,'index'])->name('dashboard');
+
+Route::get('/users/{users}/status', [UserController::class, 'toggleStatus'])->name('users.status');
 Route::resource('users', UserController::class);
 
 require __DIR__.'/auth.php';

@@ -13,7 +13,19 @@ return new class extends Migration
     {
         Schema::create('settings', function (Blueprint $table) {
             $table->id();
+            $table->string('group');
+            $table->integer('sequence')->default(0);
+            $table->string('key')->unique();
+            $table->string('name');
+            $table->text('description')->nullable();
+            $table->string('column_type');
+            $table->string('select_endpoint')->nullable();
+            $table->string('select_label')->nullable();
+            $table->string('select_type')->nullable();
+            $table->text('default_value')->nullable();
+            $table->text('current_value')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
