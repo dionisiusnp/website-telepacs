@@ -3,76 +3,34 @@
  */
 'use strict';
 
+let quillInstance = null;
+
 //Javascript to handle the e-commerce product add page
 if (document.getElementById('user-form')) {
 (function () {
   // Comment editor
+  const addressEditor = document.querySelector('.address-editor');
 
-  const commentEditor = document.querySelector('.comment-editor');
-
-  if (commentEditor) {
-    new Quill(commentEditor, {
-      modules: {
-        toolbar: '.comment-toolbar'
-      },
-      placeholder: 'Product Description',
-      theme: 'snow'
-    });
+  if (addressEditor) {
+    quillInstance = new Quill(addressEditor, {
+        modules: { toolbar: '.address-toolbar' },
+        placeholder: 'Input account address',
+        theme: 'snow'
+      });
   }
 
-  // previewTemplate: Updated Dropzone default previewTemplate
-
-  // ! Don't change it unless you really know what you are doing
-
-  const previewTemplate = `<div class="dz-preview dz-file-preview">
-<div class="dz-details">
-  <div class="dz-thumbnail">
-    <img data-dz-thumbnail>
-    <span class="dz-nopreview">No preview</span>
-    <div class="dz-success-mark"></div>
-    <div class="dz-error-mark"></div>
-    <div class="dz-error-message"><span data-dz-errormessage></span></div>
-    <div class="progress">
-      <div class="progress-bar progress-bar-primary" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-dz-uploadprogress></div>
-    </div>
-  </div>
-  <div class="dz-filename" data-dz-name></div>
-  <div class="dz-size" data-dz-size></div>
-</div>
-</div>`;
-
-  // ? Start your code from here
-
-  // Basic Dropzone
-
-  const dropzoneBasic = document.querySelector('#dropzone-basic');
-  if (dropzoneBasic) {
-    const myDropzone = new Dropzone(dropzoneBasic, {
-      previewTemplate: previewTemplate,
-      parallelUploads: 1,
-      maxFilesize: 5,
-      acceptedFiles: '.jpg,.jpeg,.png,.gif',
-      addRemoveLinks: true,
-      maxFiles: 1
-    });
-  }
-
-  // Basic Tags
-
-  const tagifyBasicEl = document.querySelector('#ecommerce-product-tags');
-  const TagifyBasic = new Tagify(tagifyBasicEl);
-
-  // Flatpickr
-
+  const userDateList = document.querySelectorAll('.date-picker');
+  
   // Datepicker
   const date = new Date();
 
-  const productDate = document.querySelector('.product-date');
-
-  if (productDate) {
-    productDate.flatpickr({
-      monthSelectorType: 'static',
-      defaultDate: date
+  // Datepicker
+  if (userDateList) {
+    userDateList.forEach(function (userDateEl) {
+      userDateEl.flatpickr({
+        monthSelectorType: 'static',
+        defaultDate: date
+      });
     });
   }
 })();
@@ -80,55 +38,81 @@ if (document.getElementById('user-form')) {
 //Jquery to handle the e-commerce product add page
 
 $(function () {
-  // Select2
-  var select2 = $('.select2');
-  if (select2.length) {
-    select2.each(function () {
-      var $this = $(this);
-      select2Focus($this);
-      $this.wrap('<div class="position-relative"></div>').select2({
-        dropdownParent: $this.parent(),
-        placeholder: $this.data('placeholder') // for dynamic placeholder
-      });
-    });
-  }
-
-  var formRepeater = $('.form-repeater');
-
-  // Form Repeater
-  // ! Using jQuery each loop to add dynamic id and class for inputs. You may need to improve it based on form fields.
-  // -----------------------------------------------------------------------------------------------------------------
-
-  if (formRepeater.length) {
-    var row = 2;
-    var col = 1;
-    formRepeater.on('submit', function (e) {
-      e.preventDefault();
-    });
-    formRepeater.repeater({
-      show: function () {
-        var fromControl = $(this).find('.form-control, .form-select');
-        var formLabel = $(this).find('.form-label');
-
-        fromControl.each(function (i) {
-          var id = 'form-repeater-' + row + '-' + col;
-          $(fromControl[i]).attr('id', id);
-          $(formLabel[i]).attr('for', id);
-          col++;
-        });
-
-        row++;
-        $(this).slideDown();
-        $('.select2-container').remove();
-        $('.select2.form-select').select2({
-          placeholder: 'Placeholder text'
-        });
-        $('.select2-container').css('width', '100%');
-        $('.form-repeater:first .form-select').select2({
-          placeholder: 'Placeholder text'
-        });
+  const fv = FormValidation.formValidation(formUser, {
+      fields: {
+        password: {
+          validators: {
+            notEmpty: {
+              message: 'Please enter a password'
+            },
+            stringLength: {
+              min: 8,
+              message: 'Password must be at least 8 characters'
+            }
+          }
+        },
+        confirm_password: {
+          validators: {
+            notEmpty: {
+              message: 'Please confirm your password'
+            },
+            identical: {
+              compare: () => formUser.querySelector('[name="password"]').value,
+              message: 'Passwords do not match'
+            }
+          }
+        }
+      },
+      plugins: {
+        trigger: new FormValidation.plugins.Trigger(),
+        bootstrap5: new FormValidation.plugins.Bootstrap5({
+          eleValidClass: '',
+          rowSelector: '.form-password-toggle'
+        }),
+        autoFocus: new FormValidation.plugins.AutoFocus()
       }
     });
-  }
+
+  $('#btn-save').on('click', function () {
+      const data = {
+        name: $('#name').val(),
+        email: $('#email').val(),
+        phone: $('#phone').val(),
+        birth_date: $('#birth_date').val(),
+        password: $('#password').val(),
+        confirm_password: $('#confirm_password').val(),
+        address: quillInstance ? quillInstance.root.innerHTML : null,
+        _token: $('meta[name="csrf-token"]').attr('content')
+      };
+
+      $.ajax({
+        url: storeUrl,
+        method: 'POST',
+        data: data,
+        success: function (response) {
+          Swal.fire({
+            icon: 'success',
+            title: 'Saved!',
+            text: 'User has been successfully created.',
+            timer: 2000,
+            showConfirmButton: false
+          });
+          setTimeout(() => {
+            window.location.href = "{{ route('users.index') }}";
+          }, 2000);
+        },
+        error: function (xhr) {
+          let msg = 'Failed to save user.';
+          if (xhr.responseJSON && xhr.responseJSON.message) {
+            msg = xhr.responseJSON.message;
+          }
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: msg
+          });
+        }
+      });
+    });
 });
 }

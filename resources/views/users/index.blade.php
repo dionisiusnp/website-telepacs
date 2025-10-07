@@ -87,7 +87,7 @@
                         <div class="d-flex justify-content-between align-items-start card-widget-1 border-end pb-3 pb-sm-0">
                             <div>
                                 <p class="mb-2">Active Users</p>
-                                <h4 class="mb-2">5</h4>
+                                <h4 class="mb-2">{{ $active }}</h4>
                                 {{-- <p class="mb-0">
                                     <span class="text-muted me-2">5k orders</span><span
                                         class="badge rounded-pill bg-label-success">+5.7%</span>
@@ -105,7 +105,7 @@
                         <div class="d-flex justify-content-between align-items-start">
                             <div>
                                 <p class="mb-2">InActive Users</p>
-                                <h4 class="mb-2">0</h4>
+                                <h4 class="mb-2">{{ $inActive }}</h4>
                                 {{-- <p class="mb-0">
                                     <span class="text-muted me-2">150 orders</span><span
                                         class="badge rounded-pill bg-label-danger">-3.5%</span>
