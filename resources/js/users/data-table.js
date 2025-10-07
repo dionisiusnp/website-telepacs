@@ -19,7 +19,7 @@ $(function () {
   }
 
   // Variable declaration for table
-  var dt_product_table = $('.datatables-products'),
+  var dt_user_table = $('.datatables-users'),
     statusObj = {
       1: { title: 'Active', class: 'bg-label-success' },
       0: { title: 'InActive', class: 'bg-label-danger' }
@@ -27,8 +27,8 @@ $(function () {
 
   // E-commerce Products datatable
 
-  if (dt_product_table.length) {
-    var dt_products = dt_product_table.DataTable({
+  if (dt_user_table.length) {
+    var dt_users = dt_user_table.DataTable({
       processing: true,
       serverSide: true,
       ajax: dataUrl,
@@ -186,7 +186,7 @@ $(function () {
       language: {
         sLengthMenu: '_MENU_',
         search: '',
-        searchPlaceholder: 'Search Product',
+        searchPlaceholder: 'Search User',
         info: 'Displaying _START_ to _END_ of _TOTAL_ entries'
       },
       // Buttons with Dropdown
@@ -381,7 +381,7 @@ $(function () {
             var select = $(
               '<select id="ProductStatus" class="form-select text-capitalize"><option value="">Status</option></select>'
             )
-              .appendTo('.product_status')
+              .appendTo('.user_status')
               .on('change', function () {
                 var val = $.fn.dataTable.util.escapeRegex($(this).val());
                 column.search(val ? '^' + val + '$' : '', true, false).draw();
