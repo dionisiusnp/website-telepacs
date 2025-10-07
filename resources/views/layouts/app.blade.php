@@ -8,7 +8,7 @@
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
-  <title>Telepacs</title>
+  <title>@yield('title', 'Telepacs')</title>
 
   <meta name="description" content="" />
 
@@ -41,6 +41,12 @@
   <link rel="stylesheet" href="{{ asset('assets/vendor/libs/datatables-buttons-bs5/buttons.bootstrap5.css') }}" />
   <link rel="stylesheet" href="{{ asset('assets/vendor/libs/datatables-checkboxes-jquery/datatables.checkboxes.css') }}" />
   <link rel="stylesheet" href="{{ asset('assets/vendor/libs/select2/select2.css') }}" />
+  <link rel="stylesheet" href="{{ asset('assets/vendor/libs/quill/typography.css') }}" />
+  <link rel="stylesheet" href="{{ asset('assets/vendor/libs/quill/katex.css') }}" />
+  <link rel="stylesheet" href="{{ asset('assets/vendor/libs/quill/editor.css') }}" />
+  <link rel="stylesheet" href="{{ asset('assets/vendor/libs/dropzone/dropzone.css') }}" />
+  <link rel="stylesheet" href="{{ asset('assets/vendor/libs/flatpickr/flatpickr.css') }}" />
+  <link rel="stylesheet" href="{{ asset('assets/vendor/libs/tagify/tagify.css') }}" />
 
   <!-- Page CSS -->
 
@@ -97,7 +103,8 @@
   <script src="{{ asset('assets/vendor/libs/node-waves/node-waves.js') }}"></script>
   <script src="{{ asset('assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js') }}"></script>
   <script src="{{ asset('assets/vendor/libs/hammer/hammer.js') }}"></script>
-
+  <script src="{{ asset('assets/vendor/libs/i18n/i18n.js') }}"></script>
+  <script src="{{ asset('assets/vendor/libs/typeahead-js/typeahead.js') }}"></script>
   <script src="{{ asset('assets/vendor/js/menu.js') }}"></script>
 
   <!-- endbuild -->
@@ -105,6 +112,13 @@
   <!-- Vendors JS -->
   <script src="{{ asset('assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js') }}"></script>
   <script src="{{ asset('assets/vendor/libs/select2/select2.js') }}"></script>
+  <script src="{{ asset('assets/vendor/libs/quill/katex.js') }}"></script>
+  <script src="{{ asset('assets/vendor/libs/quill/quill.js') }}"></script>
+  <script src="{{ asset('assets/vendor/libs/select2/select2.js') }}"></script>
+  <script src="{{ asset('assets/vendor/libs/dropzone/dropzone.js') }}"></script>
+  <script src="{{ asset('assets/vendor/libs/jquery-repeater/jquery-repeater.js') }}"></script>
+  <script src="{{ asset('assets/vendor/libs/flatpickr/flatpickr.js') }}"></script>
+  <script src="{{ asset('assets/vendor/libs/tagify/tagify.js') }}"></script>
 
   <!-- Main JS -->
   <script src="{{ asset('assets/js/main.js') }}"></script>

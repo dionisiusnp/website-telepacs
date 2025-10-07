@@ -128,13 +128,13 @@
         <div class="card-header">
             <h5 class="card-title">Filter</h5>
             <div class="d-flex justify-content-between align-items-center row py-3 gap-3 gap-md-0">
-                <div class="col-md-4 product_status"></div>
-                {{-- <div class="col-md-4 product_category"></div>
-                <div class="col-md-4 product_stock"></div> --}}
+                <div class="col-md-4 user_status"></div>
+                {{-- <div class="col-md-4 user_category"></div>
+                <div class="col-md-4 user_stock"></div> --}}
             </div>
         </div>
         <div class="card-datatable table-responsive">
-            <table class="datatables-products table">
+            <table class="datatables-users table">
                 <thead class="table-light">
                     <tr>
                         <th></th>
