@@ -37,7 +37,7 @@ class UserController extends Controller
      */
     public function create()
     {
-        return view('users._form');
+        return view('users._create');
     }
 
     /**
@@ -71,9 +71,9 @@ class UserController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(User $users)
+    public function edit(User $user)
     {
-        return view('users._form', compact('users'));
+        return view('users._edit', compact('user'));
     }
 
     /**

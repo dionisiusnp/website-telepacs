@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Users Form')
+@section('title', 'Add User')
 
 @section('content')
     <h4 class="py-3 mb-4"><span class="text-muted fw-light">Telepacs /</span> Users Form</h4>
@@ -60,28 +60,28 @@
                             </div>
                         </div>
                         <div class="row mb-3">
-                            <div class="col-12 col-sm-6 form-password-toggle">
+                            <div class="mb-3 col-12 col-sm-6 form-password-toggle">
                                 <div class="input-group input-group-merge">
                                     <div class="form-floating form-floating-outline">
                                         <input type="password" id="password" name="password" class="form-control"
-                                            placeholder="Enter password" aria-describedby="password-toggle" />
+                                            placeholder="Enter password" />
                                         <label for="password">Password</label>
                                     </div>
-                                    <span class="input-group-text cursor-pointer" id="password-toggle">
+                                    <span class="input-group-text cursor-pointer toggle-password" data-target="#password">
                                         <i class="mdi mdi-eye-off-outline"></i>
                                     </span>
                                 </div>
                             </div>
 
-                            <div class="col-12 col-sm-6 form-password-toggle">
+                            <div class="mb-3 col-12 col-sm-6 form-password-toggle">
                                 <div class="input-group input-group-merge">
                                     <div class="form-floating form-floating-outline">
                                         <input type="password" id="confirm_password" name="confirm_password"
-                                            class="form-control" placeholder="Confirm password"
-                                            aria-describedby="confirm-password-toggle" />
+                                            class="form-control" placeholder="Confirm password" />
                                         <label for="confirm_password">Confirm Password</label>
                                     </div>
-                                    <span class="input-group-text cursor-pointer" id="confirm-password-toggle">
+                                    <span class="input-group-text cursor-pointer toggle-password"
+                                        data-target="#confirm_password">
                                         <i class="mdi mdi-eye-off-outline"></i>
                                     </span>
                                 </div>
@@ -118,5 +118,24 @@
 @push('scripts')
     <script>
         const dataUrl = "{{ route('users.index') }}", storeUrl = "{{ route('users.store') }}";
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.toggle-password').forEach((toggle) => {
+            toggle.addEventListener('click', function () {
+                const targetSelector = this.getAttribute('data-target');
+                const input = document.querySelector(targetSelector);
+                const icon = this.querySelector('i');
+
+                if (input) {
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.replace('mdi-eye-off-outline', 'mdi-eye-outline');
+                } else {
+                    input.type = 'password';
+                    icon.classList.replace('mdi-eye-outline', 'mdi-eye-off-outline');
+                }
+                }
+            });
+            });
+        });
     </script>
 @endpush

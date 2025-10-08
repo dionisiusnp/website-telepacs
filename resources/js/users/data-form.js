@@ -38,41 +38,6 @@ if (document.getElementById('user-form')) {
 //Jquery to handle the e-commerce product add page
 
 $(function () {
-  const fv = FormValidation.formValidation(formUser, {
-      fields: {
-        password: {
-          validators: {
-            notEmpty: {
-              message: 'Please enter a password'
-            },
-            stringLength: {
-              min: 8,
-              message: 'Password must be at least 8 characters'
-            }
-          }
-        },
-        confirm_password: {
-          validators: {
-            notEmpty: {
-              message: 'Please confirm your password'
-            },
-            identical: {
-              compare: () => formUser.querySelector('[name="password"]').value,
-              message: 'Passwords do not match'
-            }
-          }
-        }
-      },
-      plugins: {
-        trigger: new FormValidation.plugins.Trigger(),
-        bootstrap5: new FormValidation.plugins.Bootstrap5({
-          eleValidClass: '',
-          rowSelector: '.form-password-toggle'
-        }),
-        autoFocus: new FormValidation.plugins.AutoFocus()
-      }
-    });
-
   $('#btn-save').on('click', function () {
       const data = {
         name: $('#name').val(),
@@ -85,20 +50,24 @@ $(function () {
         _token: $('meta[name="csrf-token"]').attr('content')
       };
 
+      const isEdit = typeof userId !== 'undefined' && userId; // dari Blade edit
+      const url = isEdit ? `${updateUrl}/${userId}` : storeUrl;
+      const method = isEdit ? 'PUT' : 'POST';
+
       $.ajax({
-        url: storeUrl,
-        method: 'POST',
+        url: url,
+        method: method,
         data: data,
         success: function (response) {
           Swal.fire({
             icon: 'success',
-            title: 'Saved!',
-            text: 'User has been successfully created.',
+            title: isEdit ? 'Updated!' : 'Saved!',
+            text: `User has been successfully ${isEdit ? 'updated' : 'created'}.`,
             timer: 2000,
             showConfirmButton: false
           });
           setTimeout(() => {
-            window.location.href = "{{ route('users.index') }}";
+            window.location.href = dataUrl;
           }, 2000);
         },
         error: function (xhr) {
