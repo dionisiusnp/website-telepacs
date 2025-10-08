@@ -27,8 +27,8 @@
                   </div>
                 </div>
                 <div class="flex-grow-1">
-                  <h6 class="mb-0">John Doe</h6>
-                  <small class="text-muted">Admin</small>
+                  <h6 class="mb-0">{{ auth()->user()->email }}</h6>
+                  <small class="text-muted">{{ auth()->user()->phone }}</small>
                 </div>
               </div>
             </a>
@@ -36,12 +36,12 @@
           <li>
             <div class="dropdown-divider my-1"></div>
           </li>
-          <li>
+          {{-- <li>
             <a class="dropdown-item" href="#">
               <i class="mdi mdi-account-outline me-1 mdi-20px"></i>
               <span class="align-middle">Profil</span>
             </a>
-          </li>
+          </li> --}}
           {{-- <li>
             <a class="dropdown-item" href="#">
               <i class="mdi mdi-cog-outline me-1 mdi-20px"></i>
@@ -57,15 +57,19 @@
               </span>
             </a>
           </li> --}}
-          <li>
+          {{-- <li>
             <div class="dropdown-divider my-1"></div>
-          </li>
+          </li> --}}
           <li>
-            <a class="dropdown-item" href="{{ url('/') }}">
+            <a class="dropdown-item" href="#"
+              onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
               <i class="mdi mdi-power me-1 mdi-20px"></i>
-              <span class="align-middle">Keluar</span>
+              <span class="align-middle">Sign Out</span>
             </a>
           </li>
+          <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+            @csrf
+          </form>
         </ul>
       </li>
       <!--/ User -->

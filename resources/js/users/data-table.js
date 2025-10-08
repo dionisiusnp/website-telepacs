@@ -91,7 +91,7 @@ $(function () {
               var stateNum = Math.floor(Math.random() * 6);
               var states = ['success', 'danger', 'warning', 'info', 'dark', 'primary', 'secondary'];
               var $state = states[stateNum],
-                $name = full['phone'],
+                $name = full['name'],
                 $initials = $name.match(/\b\w/g) || [];
               $initials = (($initials.shift() || '') + ($initials.pop() || '')).toUpperCase();
               $output = '<span class="avatar-initial rounded-2 bg-label-' + $state + '">' + $initials + '</span>';
@@ -159,6 +159,7 @@ $(function () {
             var editUrl = '/users/' + full.id + '/edit';
             var toggleUrl = '/users/' + full.id + '/status';
             var viewUrl = '/users/' + full.id;
+            if (full.id > 1){
             return (
               '<div class="d-inline-block text-nowrap">' +
               '<a href="'+editUrl+'" class="btn btn-sm btn-icon"><i class="mdi mdi-pencil-outline"></i></a>' +
@@ -169,6 +170,9 @@ $(function () {
               '</div>' +
               '</div>'
             );
+            } else {
+              return '';
+            }
           }
         }
       ],

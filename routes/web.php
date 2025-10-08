@@ -17,11 +17,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/dashboard', [DashboardController::class,'index'])->name('dashboard');
+    Route::get('/users/{user}/status', [UserController::class, 'toggleStatus'])->name('users.status');
+    Route::resource('users', UserController::class);
 });
-
-Route::get('/dashboard', [DashboardController::class,'index'])->name('dashboard');
-
-Route::get('/users/status/{user}', [UserController::class, 'toggleStatus'])->name('users.status');
-Route::resource('users', UserController::class);
 
 require __DIR__.'/auth.php';

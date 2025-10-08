@@ -50,17 +50,8 @@ class User extends Authenticatable
         ];
     }
 
-    public function getCreatedAtFormattedAttribute(): string
-  {
-    return Carbon::parse($this->attributes['created_at'])
-      ->locale('id')
-      ->translatedFormat("d F Y H:i");
-  }
-
-  public function getUpdatedAtFormattedAttribute(): string
-  {
-    return Carbon::parse($this->attributes['updated_at'])
-      ->locale('id')
-      ->translatedFormat("d F Y H:i");
-  }
+    public function patient()
+    {
+        return $this->hasOne(Patient::class);
+    }
 }

@@ -18,11 +18,18 @@ class UserController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $query = User::select(['id', 'name', 'phone', 'email', 'is_active', 'created_at']);
+            $query = User::select(['id', 'name', 'phone', 'email', 'is_active', 'created_at'])
+            ->orderByDesc('is_active')        
+            ->orderBy('name');
             return DataTables::of($query)
-                ->make(true);
+                ->editColumn('created_at', function ($user) {
+                    return $user->created_at->timezone('Asia/Jakarta')->translatedFormat('d F Y H:i');
+                })
+            ->make(true);
         }
-        return view('users.index');
+        $active = User::where('is_active',true)->count();
+        $inActive = User::where('is_active',false)->count();
+        return view('users.index', compact('active','inActive'));
     }
 
     /**
@@ -30,7 +37,7 @@ class UserController extends Controller
      */
     public function create()
     {
-        return view('users._form');
+        return view('users._create');
     }
 
     /**
@@ -64,9 +71,9 @@ class UserController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(User $users)
+    public function edit(User $user)
     {
-        return view('users._form', compact('users'));
+        return view('users._edit', compact('user'));
     }
 
     /**
