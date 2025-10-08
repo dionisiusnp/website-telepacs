@@ -82,7 +82,7 @@
                                     </div>
                                     <span class="input-group-text cursor-pointer toggle-password"
                                         data-target="#confirm_password">
-                                        <i class="mdi mdi-eye-off-outline">{{ $user->patient?->address }}</i>
+                                        <i class="mdi mdi-eye-off-outline"></i>
                                     </span>
                                 </div>
                             </div>
@@ -103,7 +103,7 @@
                                         </span>
                                     </div>
                                 </div>
-                                <div class="address-editor border-0 pb-1" id="address"></div>
+                                <div class="address-editor border-0 pb-1" id="address">{{ $user->patient?->address }}</div>
                             </div>
                         </div>
                     </div>
@@ -117,7 +117,7 @@
 
 @push('scripts')
     <script>
-        const dataUrl = "{{ route('users.index') }}", updateUrl = "{{ route('users.update', $user->id) }}", userId = "{{ $user->id }}";
+        const dataUrl = "{{ route('users.index') }}", updateUrl = "{{ url('users') }}", userId = "{{ $user->id }}";
         document.addEventListener('DOMContentLoaded', function () {
             document.querySelectorAll('.toggle-password').forEach((toggle) => {
             toggle.addEventListener('click', function () {

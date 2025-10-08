@@ -1050,7 +1050,7 @@
               <h6 class="footer-title mb-4">Important Link</h6>
               <ul class="list-unstyled mb-0">
                 <li class="mb-3">
-                  <a href="{{ route('dashboard') }}" class="footer-link">Admin Panel</a>
+                  <a href="{{ route('login') }}" class="footer-link">Admin Panel</a>
                   {{-- <span class="badge rounded-pill bg-primary ms-2">New</span> --}}
                 </li>
               </ul>
@@ -1076,7 +1076,7 @@
               <script>
                 document.write(new Date().getFullYear());
               </script>
-              MitsuTech. All rights reserved.
+              Developer. All rights reserved.
             </span>
           </div>
           <div>

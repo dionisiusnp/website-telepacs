@@ -124,9 +124,9 @@
 
   <!-- Main JS -->
   <script src="{{ asset('assets/js/main.js') }}"></script>
-  <script>
+  {{-- <script>
         window.assetsPath = "{{ asset('assets') }}";
-  </script>
+  </script> --}}
 
   <!-- Page JS -->
   @vite(['resources/js/app.js'])
