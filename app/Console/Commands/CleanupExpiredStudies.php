@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\Study;
 use App\Services\DicomStorageService;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
 
 class CleanupExpiredStudies extends Command
 {
@@ -28,7 +29,7 @@ class CleanupExpiredStudies extends Command
     public function handle()
     {
         $expiredStudies = Study::where('retention_until', '<', now())
-            ->where('retention_status', true)
+            ->where('retention_status', 'active')
             ->get();
 
         $storageService = new DicomStorageService();
@@ -37,25 +38,30 @@ class CleanupExpiredStudies extends Command
         foreach ($expiredStudies as $study) {
             $this->info("🧹 Menghapus Study ID {$study->id} ({$study->study_description})");
 
+            $studyFolder = "dicom/patient_{$study->patient_id}/study_{$study->id}";
+
+            if (str_contains($studyFolder, 'dicom/patient_')) {
+                if ($storageService->deleteFolder($studyFolder)) {
+                    $this->info("🗑️ Folder study dihapus: {$studyFolder}");
+                } else {
+                    $this->warn("⚠️ Gagal menghapus folder: {$studyFolder}");
+                }
+            }
+
             foreach ($study->series as $series) {
                 foreach ($series->instances as $instance) {
-                    // Gunakan service untuk hapus folder instance
-                    if ($instance->file_path) {
-                        $storageService->deleteFolder($instance->file_path);
-                    }
-
                     $instance->delete();
                 }
                 $series->delete();
             }
 
-            // Update status study & hapus
-            $study->update(['retention_status' => false]);
+            $study->update(['retention_status' => 'expired']);
             $study->delete();
 
             $deletedCount++;
         }
 
         $this->info("✅ {$deletedCount} study berhasil dihapus.");
+        Log::info('CleanupExpiredStudies executed', ['deleted_count' => $deletedCount]);
     }
 }

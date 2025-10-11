@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DicomController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -22,5 +23,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/users/{user}/status', [UserController::class, 'toggleStatus'])->name('users.status');
     Route::resource('users', UserController::class);
 });
+
+// Endpoint untuk ingest DICOM via API
+Route::post('/dicom/ingest', [DicomController::class, 'ingest'])->name('api.dicom.ingest');
 
 require __DIR__.'/auth.php';
