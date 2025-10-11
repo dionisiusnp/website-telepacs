@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\Process\Process;
 
@@ -19,17 +20,15 @@ class DicomConversionService
             throw new \RuntimeException("Script konversi tidak ditemukan: {$script}");
         }
 
-        // Ambil setting kompresi dari database
         $compression = (int) (DB::table('settings')->where('key', 'dicom_compression_rate')->value('current_value') ?? 100);
-
-        // Pastikan folder ada
         Storage::disk('public')->makeDirectory($outputFolder);
 
         $process = new Process(['python3', $script, $dicomPath, $outputFolder, (string) $compression]);
-        $process->setTimeout(120);
+        $process->setTimeout(300); // ⏰ naik dari 120 → 300 detik
         $process->run();
 
         if (!$process->isSuccessful()) {
+            Log::error('Konversi DICOM gagal', ['error' => $process->getErrorOutput()]);
             throw new \RuntimeException('Konversi DICOM gagal: ' . $process->getErrorOutput());
         }
 
@@ -38,6 +37,7 @@ class DicomConversionService
             throw new \RuntimeException('Output konversi tidak valid (JSON decode gagal)');
         }
 
+        Log::info('Konversi DICOM berhasil', ['path' => $dicomPath, 'output' => $result]);
         return $result;
     }
 }

@@ -32,8 +32,8 @@ return new class extends Migration {
             $table->string('performed_procedure_step_description')->nullable(); // (0040,0254)
 
             // Tanggal/waktu akuisisi
-            $table->string('series_date')->nullable(); // (0008,0021)
-            $table->string('series_time')->nullable(); // (0008,0031)
+            $table->date('series_date')->nullable(); // (0008,0021)
+            $table->time('series_time')->nullable(); // (0008,0031)
 
             // Agregat opsional
             $table->integer('instance_count')->default(0);

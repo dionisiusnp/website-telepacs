@@ -45,6 +45,11 @@ return new class extends Migration {
             $table->boolean('is_folder')->default(false);
             $table->json('metadata')->nullable(); // tag tambahan
 
+            // Post-process tracking
+            $table->boolean('converted')->default(false);
+            $table->string('converted_path')->nullable();
+            $table->integer('compression_ratio')->nullable();
+
             $table->timestamps();
             $table->softDeletes();
         });

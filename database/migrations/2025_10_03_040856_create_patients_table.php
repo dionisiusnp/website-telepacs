@@ -24,6 +24,13 @@ return new class extends Migration {
             $table->enum('gender', ['M', 'F', 'O'])->nullable(); // (0010,0040)
             $table->text('patient_comments')->nullable(); // (0010,4000)
 
+            // Integrasi FHIR (optional untuk SatuSehat)
+            $table->string('fhir_patient_id')->nullable()->index();
+
+            // Audit
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
+
             $table->timestamps();
             $table->softDeletes();
         });

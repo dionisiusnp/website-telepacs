@@ -61,7 +61,9 @@ def load_settings_from_laravel():
 def handle_store(event):
     ds = event.dataset
     sop_uid = ds.SOPInstanceUID
-    file_path = os.path.join(STORAGE_PATH, f"{sop_uid}.dcm")
+    temp_dir = os.path.join(STORAGE_PATH, "tmp")
+    os.makedirs(temp_dir, exist_ok=True)
+    file_path = os.path.join(temp_dir, f"{sop_uid}.dcm")
     ds.save_as(file_path)
     print(f"[+] DICOM received: {file_path}")
 
@@ -127,6 +129,7 @@ def retrieve():
         "movescu",
         "-aet", AE_TITLE,
         "-aec", PACS_AE,
+        "-aem", AE_TITLE,
         PACS_IP, str(PACS_PORT),
         "-k", f"PatientID={patient_id}"
     ]

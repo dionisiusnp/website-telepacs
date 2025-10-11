@@ -30,6 +30,12 @@ return new class extends Migration {
             $table->string('referring_physician_name')->nullable(); // (0008,0090)
             $table->string('institution_name')->nullable(); // (0008,0080)
 
+            $table->string('performing_physician_name')->nullable(); // (0008,1050)
+
+            // Sistem asal
+            $table->string('source')->default('listener'); // listener/manual/api
+            $table->foreignId('uploaded_by')->nullable()->constrained('users')->nullOnDelete();
+
             // Retention system
             $table->dateTime('retention_until')->nullable();
             $table->enum('retention_status', ['active', 'archived', 'expired'])->default('active');
