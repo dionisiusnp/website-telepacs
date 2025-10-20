@@ -50,7 +50,7 @@ class UserService
             ->when(isset($isActive), fn($query) => $query->where('is_active', $isActive))
             ->orderByDesc('is_active')
             ->orderBy('name')
-            ->get();
+            ->paginate($perPage);
     }
 
     public function store(array $data)

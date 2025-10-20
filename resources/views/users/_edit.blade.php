@@ -44,14 +44,21 @@
                         </div>
 
                         <div class="row mb-3">
-                            <div class="col-sm-9">
+                            <div class="col-sm-5">
+                                <div class="form-floating form-floating-outline">
+                                    <input type="text" class="form-control" id="nik" placeholder="Input identity number" value="{{ $user->nik }}"
+                                        name="nik" aria-label="Nik" />
+                                    <label for="nik">NIK</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-5">
                                 <div class="form-floating form-floating-outline">
                                     <input type="text" class="form-control" id="phone" placeholder="Input account phone" value="{{ $user->phone }}"
                                         name="phone" aria-label="Phone" />
                                     <label for="phone">Phone</label>
                                 </div>
                             </div>
-                            <div class="col-sm-3">
+                            <div class="col-sm-2">
                                 <div class="form-floating form-floating-outline">
                                     <input type="text" class="form-control date-picker" id="birth_date"
                                         placeholder="Input account birth date" value="{{ $user->patient?->birth_date }}" name="birth_date" aria-label="Birth Date" />

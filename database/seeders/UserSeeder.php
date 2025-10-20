@@ -30,7 +30,7 @@ class UserSeeder extends Seeder
                 'id' => 1,
                 'name' => 'Admin',
                 'email' => 'admin@telepacs',
-                'password' => Hash::make('gamemaster'),
+                'password' => Hash::make('admintelepacs'),
                 'phone' => '085708251737',
                 'is_active' => true,
             ],
