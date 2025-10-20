@@ -12,6 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
+            $table->string('nik')->nullable();
             $table->string('phone')->nullable();
             $table->boolean('is_active')->default(true);
         });
@@ -23,7 +24,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn(['phone', 'is_active']);
+            $table->dropColumn(['nik', 'phone', 'is_active']);
         });
     }
 };
