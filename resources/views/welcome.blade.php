@@ -1023,7 +1023,7 @@
                 <span class="app-brand-text demo footer-link fw-bold">MitsuTech</span>
               </a>
               <p class="footer-text footer-logo-description mb-4">
-                MitsuTech, established in 2022, specializes in delivering robust SaaS solutions with cutting-edge technology and elegant design.
+                PPSI 25.1, Platform Telepacs mata kuliah PPSI.
               </p>
               {{-- <form>
                 <div class="d-flex mt-2 gap-3">
