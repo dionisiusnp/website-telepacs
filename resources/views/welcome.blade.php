@@ -193,9 +193,9 @@
       <section id="home" class="section-py landing-hero">
         <div class="container">
           <div class="hero-text-box text-center">
-            <h1 class="text-primary hero-title">All-in-One Digital Solutions for Your Business Growth</h1>
+            <h1 class="text-primary hero-title">Ini Halaman Utama Aplikasi Telepacs</h1>
             <h2 class="h6 mb-4 pb-1 lh-lg">
-              Everything you need, right at your fingertips.
+              Telepacssssss.
             </h2>
             <a href="#!" class="btn btn-primary">Get Your Special Offer</a>
           </div>
