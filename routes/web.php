@@ -4,6 +4,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DicomController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -22,6 +23,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class,'index'])->name('dashboard');
     Route::get('/users/{user}/status', [UserController::class, 'toggleStatus'])->name('users.status');
     Route::resource('users', UserController::class);
+    Route::post('/settings/bulk-update', [SettingsController::class, 'bulkUpdate'])->name('settings.bulk-update');
+    Route::resource('settings', SettingsController::class);  
 });
 
 // Endpoint untuk ingest DICOM via API

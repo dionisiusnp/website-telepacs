@@ -92,19 +92,19 @@
       </ul>
     </li>
 
-    <li class="menu-item">
+    <li class="menu-item {{ request()->routeIs('settings.*') ? 'active open' : '' }}">
       <a href="javascript:void(0);" class="menu-link menu-toggle">
         <i class="menu-icon tf-icons mdi mdi-dots-horizontal"></i>
         <div data-i18n="Settings">Settings</div>
       </a>
       <ul class="menu-sub">
-        <li class="menu-item">
-          <a href="#!" class="menu-link">
+        <li class="menu-item {{ request()->routeIs('settings.index') && !request()->has('group') ? 'active' : '' }}">
+          <a href="{{ route('settings.index') }}" class="menu-link">
             <div data-i18n="General">General</div>
           </a>
         </li>
-        <li class="menu-item">
-          <a href="#!" class="menu-link">
+        <li class="menu-item {{ request()->routeIs('settings.index') && request()->get('group') === 'pacs_config' ? 'active' : '' }}">
+          <a href="{{ route('settings.index', ['group' => 'pacs_config']) }}" class="menu-link">
             <div data-i18n="PACS Configuration">PACS Configuration</div>
           </a>
         </li>

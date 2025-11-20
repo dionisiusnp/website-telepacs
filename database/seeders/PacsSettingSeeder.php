@@ -111,6 +111,26 @@ class PacsSettingSeeder extends Seeder
                 'placeholder' => 'Enter Listener port (e.g., 11112)',
                 'current_value' => 11112,
             ],
+            [
+                'group' => GroupSettingEnum::pacs_config->value,
+                'sequence' => 10,
+                'key' => 'telepacs_description',
+                'name' => 'TelePACS Description',
+                'description' => 'Description for the TelePACS Admin Panel configuration.',
+                'column_type' => FieldTypeEnum::text->value,
+                'placeholder' => 'admin panel',
+                'current_value' => null,
+            ],
+            [
+                'group' => GroupSettingEnum::pacs_config->value,
+                'sequence' => 11,
+                'key' => 'pacs_description',
+                'name' => 'PACS Description',
+                'description' => 'Description for the PACS Server configuration.',
+                'column_type' => FieldTypeEnum::text->value,
+                'placeholder' => 'PACS server radiologi',
+                'current_value' => null,
+            ],
         ];
 
         foreach ($settings as $data) {
