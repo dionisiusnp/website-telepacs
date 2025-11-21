@@ -74,6 +74,7 @@
                                             <div class="form-floating form-floating-outline">
                                                 <input type="number" class="form-control" id="setting_{{ $setting->id }}" 
                                                     name="settings[{{ $setting->key }}]" value="{{ $value }}" 
+                                                    min="0"
                                                     placeholder="{{ $setting->placeholder ?? $setting->name }}" />
                                                 <label for="setting_{{ $setting->id }}">{{ $setting->placeholder ?? $setting->name }}</label>
                                             </div>
@@ -229,6 +230,7 @@
                                             <div class="form-floating form-floating-outline">
                                                 <input type="number" class="form-control" id="setting_{{ $setting->id }}" 
                                                     name="settings[{{ $setting->key }}]" value="{{ $value }}" 
+                                                    min="0"
                                                     placeholder="{{ $setting->placeholder ?? $setting->name }}" />
                                                 <label for="setting_{{ $setting->id }}">{{ $setting->placeholder ?? $setting->name }}</label>
                                             </div>
