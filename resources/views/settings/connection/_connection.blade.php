@@ -1,9 +1,11 @@
 @php
-    // Filter settings for TelePACS (Local/Admin Panel)
-    $telepacsSettings = $settings->filter(fn($s) => str_starts_with($s->key, 'telepacs_'));
-    
-    // Filter settings for PACS Server (Remote)
-    $pacsSettings = $settings->filter(fn($s) => str_starts_with($s->key, 'pacs_'));
+    use App\Enum\GroupSettingEnum;
+
+    // Filter settings for PACS Connection
+    $pacsConnectionSettings = $settings->filter(fn($s) => $s->group->value === GroupSettingEnum::pacs_connection->value);
+
+    // Filter settings for Cloud Connection
+    $cloudConnectionSettings = $settings->filter(fn($s) => $s->group->value === GroupSettingEnum::cloud_connection->value);
 
     // Helper to get description value safely
     $getDescValue = fn($key) => $settings->firstWhere('key', $key)?->current_value;
@@ -20,20 +22,20 @@
     </header>
 
     <div class="row">
-        {{-- LEFT COLUMN: Admin Panel (TelePACS) --}}
+        {{-- LEFT COLUMN: PACS Connection --}}
         <div class="col-md-6">
             <div class="card mb-4">
                 <div class="card-header">
                     <h5 class="mb-0">
                         <i class="mdi mdi-server-outline me-2"></i>
-                        Admin Panel (Local)
+                        PACS Connection
                     </h5>
                 </div>
                 <div class="card-body">
                     <form method="post" action="{{ route('settings.bulk-update') }}" class="setting-form">
                         @csrf
                         <div class="row">
-                            @foreach($telepacsSettings as $setting)
+                            @foreach($pacsConnectionSettings as $setting)
                                 @php
                                     // Force load from database, bypass old() function
                                     $value = $setting->current_value;
@@ -159,23 +161,12 @@
                                 </div>
                             @endforeach
 
-                            {{-- Manual Description Field for TelePACS --}}
-                            <div class="mb-3 col-12">
-                                <label class="form-label">Description</label>
-                                <div class="form-floating form-floating-outline">
-                                    <input type="text" class="form-control" id="setting_telepacs_description" 
-                                        name="settings[telepacs_description]" 
-                                        value="{{ $getDescValue('telepacs_description') }}" 
-                                        placeholder="admin panel" />
-                                    <label for="setting_telepacs_description">admin panel</label>
-                                </div>
-                            </div>
+
                         </div>
                         
                         <div class="d-flex justify-content-end mt-4">
                             <button type="submit" class="btn btn-primary">
-                                <i class="mdi mdi-content-save-outline me-1"></i>
-                                {{ __('Save Local Config') }}
+                                Save
                             </button>
                         </div>
                     </form>
@@ -183,20 +174,20 @@
             </div>
         </div>
 
-        {{-- RIGHT COLUMN: PACS Server Configuration --}}
+        {{-- RIGHT COLUMN: Cloud Connection --}}
         <div class="col-md-6">
             <div class="card mb-4">
                 <div class="card-header">
                     <h5 class="mb-0">
                         <i class="mdi mdi-cloud-outline me-2"></i>
-                        PACS Server Configuration
+                        Cloud Connection
                     </h5>
                 </div>
                 <div class="card-body">
                     <form method="post" action="{{ route('settings.bulk-update') }}" class="setting-form">
                         @csrf
                         <div class="row">
-                            @foreach($pacsSettings as $setting)
+                            @foreach($cloudConnectionSettings as $setting)
                                 @php
                                     // Force load from database, bypass old() function
                                     $value = $setting->current_value;
@@ -314,23 +305,12 @@
                                 </div>
                             @endforeach
 
-                            {{-- Manual Description Field for PACS Server --}}
-                            <div class="mb-3 col-12">
-                                <label class="form-label">Description</label>
-                                <div class="form-floating form-floating-outline">
-                                    <input type="text" class="form-control" id="setting_pacs_description" 
-                                        name="settings[pacs_description]" 
-                                        value="{{ $getDescValue('pacs_description') }}" 
-                                        placeholder="PACS server radiologi" />
-                                    <label for="setting_pacs_description">PACS server radiologi</label>
-                                </div>
-                            </div>
+
                         </div>
                         
                         <div class="d-flex justify-content-end mt-4">
                             <button type="submit" class="btn btn-primary">
-                                <i class="mdi mdi-content-save-outline me-1"></i>
-                                {{ __('Save Server Config') }}
+                                Save
                             </button>
                         </div>
                     </form>

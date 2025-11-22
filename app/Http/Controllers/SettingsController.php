@@ -34,6 +34,35 @@ class SettingsController extends Controller
     }
 
     /**
+     * Display general settings.
+     */
+    public function indexGeneral(): View
+    {
+        $generalSettings = $this->settingService->getByGroup(GroupSettingEnum::general);
+
+        return view('settings.index', [
+            'settings' => $generalSettings,
+            'viewType' => 'general',
+        ]);
+    }
+
+    /**
+     * Display PACS configuration settings.
+     */
+    public function indexPacs(): View
+    {
+        $pacsConnectionSettings = $this->settingService->getByGroup(GroupSettingEnum::pacs_connection);
+        $cloudConnectionSettings = $this->settingService->getByGroup(GroupSettingEnum::cloud_connection);
+
+        $allPacsSettings = $pacsConnectionSettings->merge($cloudConnectionSettings);
+
+        return view('settings.index', [
+            'settings' => $allPacsSettings,
+            'viewType' => 'pacs',
+        ]);
+    }
+
+    /**
      * Show the form for creating a new resource.
      */
     public function create()

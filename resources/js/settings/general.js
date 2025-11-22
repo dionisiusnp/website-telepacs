@@ -34,44 +34,23 @@ document.addEventListener('DOMContentLoaded', function () {
                 .then(response => {
                     console.log('Response received:', response.data);
                     
-                    // Update form values dengan data baru
-                    if (response.data.settings) {
-                        Object.keys(response.data.settings).forEach(key => {
-                            const input = form.querySelector(`[name="settings[${key}]"]`);
-                            if (input && response.data.settings[key] !== undefined) {
-                                console.log('Updating input:', key, 'to value:', response.data.settings[key]);
-                                
-                                // Handle different input types
-                                if (input.type === 'radio') {
-                                    // For radio buttons, check the correct one
-                                    const radioInputs = form.querySelectorAll(`[name="settings[${key}]"]`);
-                                    radioInputs.forEach(radio => {
-                                        radio.checked = (radio.value == response.data.settings[key]);
-                                    });
-                                } else {
-                                    // For text, number, select, file inputs
-                                    input.value = response.data.settings[key];
-                                }
-                            }
-                        });
-                    }
-                    
-                    // Reset button dulu sebelum modal
-                    if (submitBtn) {
-                        submitBtn.disabled = false;
-                        submitBtn.innerHTML = originalBtnText;
-                    }
+                     // Reset button
+                     if (submitBtn) {
+                         submitBtn.disabled = false;
+                         submitBtn.innerHTML = originalBtnText;
+                     }
                 
-                // Show success modal (like user creation)
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Saved!',
-                    text: response.data.message || 'Settings updated successfully',
-                    showConfirmButton: true,
-                    confirmButtonText: 'OK'
-                }).then((result) => {
-                    // Page reload removed - form already updated with new values
-                });
+                     // Show success modal (like user creation)
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Saved!',
+                        text: response.data.message || 'Settings updated successfully',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 2000);
                 })
                 .catch(error => {
                     console.error('Error caught:', error);
