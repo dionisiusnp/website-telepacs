@@ -18,7 +18,7 @@ class PacsSettingSeeder extends Seeder
         $settings = [
             // === PACS APP CONFIG (Server) ===
             [
-                'group' => GroupSettingEnum::pacs_config->value,
+                'group' => GroupSettingEnum::pacs_connection->value,
                 'sequence' => 1,
                 'key' => 'pacs_ae_title',
                 'name' => 'PACS AE Title',
@@ -28,7 +28,7 @@ class PacsSettingSeeder extends Seeder
                 'current_value' => null,
             ],
             [
-                'group' => GroupSettingEnum::pacs_config->value,
+                'group' => GroupSettingEnum::pacs_connection->value,
                 'sequence' => 2,
                 'key' => 'pacs_ip',
                 'name' => 'PACS IP Address',
@@ -38,7 +38,7 @@ class PacsSettingSeeder extends Seeder
                 'current_value' => null,
             ],
             [
-                'group' => GroupSettingEnum::pacs_config->value,
+                'group' => GroupSettingEnum::pacs_connection->value,
                 'sequence' => 3,
                 'key' => 'pacs_port',
                 'name' => 'PACS Port',
@@ -47,10 +47,20 @@ class PacsSettingSeeder extends Seeder
                 'placeholder' => 'Enter PACS port (e.g., 104)',
                 'current_value' => 104,
             ],
+            [
+                'group' => GroupSettingEnum::pacs_connection->value,
+                'sequence' => 11,
+                'key' => 'pacs_description',
+                'name' => 'PACS Description',
+                'description' => 'Description for the PACS Server configuration.',
+                'column_type' => FieldTypeEnum::text->value,
+                'placeholder' => 'PACS server radiologi',
+                'current_value' => null,
+            ],
 
             // === TELEPACS APP CONFIG (Laravel) ===
             [
-                'group' => GroupSettingEnum::pacs_config->value,
+                'group' => GroupSettingEnum::cloud_connection->value,
                 'sequence' => 4,
                 'key' => 'telepacs_ae_title',
                 'name' => 'TelePACS AE Title',
@@ -60,7 +70,7 @@ class PacsSettingSeeder extends Seeder
                 'current_value' => 'TELEPACS_APP',
             ],
             [
-                'group' => GroupSettingEnum::pacs_config->value,
+                'group' => GroupSettingEnum::cloud_connection->value,
                 'sequence' => 5,
                 'key' => 'telepacs_ip',
                 'name' => 'TelePACS IP Address',
@@ -70,7 +80,7 @@ class PacsSettingSeeder extends Seeder
                 'current_value' => '127.0.0.1',
             ],
             [
-                'group' => GroupSettingEnum::pacs_config->value,
+                'group' => GroupSettingEnum::cloud_connection->value,
                 'sequence' => 6,
                 'key' => 'telepacs_port',
                 'name' => 'TelePACS Port',
@@ -79,10 +89,20 @@ class PacsSettingSeeder extends Seeder
                 'placeholder' => 'Enter app port (e.g., 8000)',
                 'current_value' => 8000,
             ],
+            [
+                'group' => GroupSettingEnum::cloud_connection->value,
+                'sequence' => 10,
+                'key' => 'telepacs_description',
+                'name' => 'TelePACS Description',
+                'description' => 'Description for the TelePACS Admin Panel configuration.',
+                'column_type' => FieldTypeEnum::text->value,
+                'placeholder' => 'admin panel',
+                'current_value' => null,
+            ],
 
             // === DICOM LISTENER CONFIG (Python/Flask service) ===
             [
-                'group' => GroupSettingEnum::pacs_config->value,
+                'group' => GroupSettingEnum::middleware_connection->value,
                 'sequence' => 7,
                 'key' => 'listener_ae_title',
                 'name' => 'Listener AE Title',
@@ -92,7 +112,7 @@ class PacsSettingSeeder extends Seeder
                 'current_value' => 'TELEPACS_LISTENER',
             ],
             [
-                'group' => GroupSettingEnum::pacs_config->value,
+                'group' => GroupSettingEnum::middleware_connection->value,
                 'sequence' => 8,
                 'key' => 'listener_ip',
                 'name' => 'Listener IP Address',
@@ -102,7 +122,7 @@ class PacsSettingSeeder extends Seeder
                 'current_value' => '127.0.0.1',
             ],
             [
-                'group' => GroupSettingEnum::pacs_config->value,
+                'group' => GroupSettingEnum::middleware_connection->value,
                 'sequence' => 9,
                 'key' => 'listener_port',
                 'name' => 'Listener Port',
@@ -114,7 +134,7 @@ class PacsSettingSeeder extends Seeder
         ];
 
         foreach ($settings as $data) {
-            Settings::firstOrCreate(
+            Settings::updateOrCreate(
                 ['key' => $data['key']],
                 $data
             );

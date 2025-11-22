@@ -35,25 +35,26 @@ class GeneralSettingSeeder extends Seeder
                 'name' => 'Compression Ratio (%)',
                 'description' => 'Image compression ratio applied during the DICOM to JPEG2000 conversion process.',
                 'column_type' => FieldTypeEnum::number->value,
-                'placeholder' => 'Input compression ratio',
+                'placeholder' => '80',
                 'current_value' => null,
             ],
             [
                 'group' => GroupSettingEnum::general->value,
-                'sequence' => 3,
-                'key' => 'delete_period',
-                'name' => 'Delete Period',
+                'sequence' => 4,
+                'key' => 'delete_schedule',
+                'name' => 'Delete schedule',
                 'description' => 'Determines how frequently the system automatically deletes DICOM data from cloud.',
                 'column_type' => FieldTypeEnum::select->value,
                 'select_type' => SelectTypeEnum::single->value,
-                'select_label' => 'Delete Period',
+                'select_label' => 'Choose Period',
+                'placeholder' => 'Choose Period',
                 'select_endpoint' => DeletePeriodEnum::class,
                 'current_value' => DeletePeriodEnum::never->value,
             ],
         ];
 
         foreach ($settings as $data) {
-            Settings::firstOrCreate(
+            Settings::updateOrCreate(
                 ['key' => $data['key']],
                 $data
             );
