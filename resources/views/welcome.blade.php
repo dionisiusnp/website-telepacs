@@ -13,9 +13,11 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
-    <title>RS PPSI 25.1</title>
+    <title>Telepacs - Platform DICOM Imaging untuk Radiologi Modern</title>
 
-    <meta name="description" content="" />
+    <meta name="description" content="Platform Telepacs untuk melihat, mengelola, dan berkolaborasi pada hasil pencitraan medis DICOM dengan aman dan efisien." />
+    <meta name="keywords" content="DICOM, PACS, radiologi, medical imaging, tele-radiology, CT scan, MRI, X-Ray, citra medis" />
+    <meta name="author" content="Telepacs" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{asset('assets/img/favicon/favicon.ico')}}" />
@@ -137,7 +139,7 @@
                 </svg>
               </span>
             </span>
-            <span class="app-brand-text demo menu-text fw-bold ms-2 ps-1">PPSI 25.1</span>
+            <span class="app-brand-text demo menu-text fw-bold ms-2 ps-1">Telepacs</span>
           </a>
         </div>
         <!-- Menu logo wrapper: End -->
@@ -161,10 +163,10 @@
               <a class="nav-link fw-medium" href="{{ url('/') }}#service">Service</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link fw-medium text-nowrap" href="{{ url('/') }}#community">Telepacs</a>
+              <a class="nav-link fw-medium text-nowrap" href="{{ url('/') }}#features">Fitur</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link fw-medium text-nowrap" href="{{ url('/') }}#faq">FAQ</a>
+              <a class="nav-link fw-medium text-nowrap" href="{{ url('/') }}#modalities">Modality</a>
             </li>
           </ul>
         </div>
@@ -193,84 +195,265 @@
       <section id="home" class="section-py landing-hero">
         <div class="container">
           <div class="hero-text-box text-center">
-            <h1 class="text-primary hero-title">Ini Halaman Utama Aplikasi Telepacs</h1>
+            <h1 class="text-primary hero-title">Platform DICOM Imaging Terdepan untuk Radiologi Modern</h1>
             <h2 class="h6 mb-4 pb-1 lh-lg">
-              Telepacssssss.
+              Kelola citra medis DICOM dengan aman, kolaborasi tim radiologi, dan akses dari mana saja dengan teknologi tele-radiology terkini
             </h2>
-            <a href="#!" class="btn btn-primary">Get Your Special Offer</a>
+            
+            <!-- Key Statistics -->
+            <div class="row g-3 mb-4 justify-content-center">
+              <div class="col-auto">
+                <div class="d-flex align-items-center">
+                  <i class="tf-icons mdi mdi-check-circle text-success me-2"></i>
+                  <span class="fw-medium">DICOM Compliant</span>
+                </div>
+              </div>
+              <div class="col-auto">
+                <div class="d-flex align-items-center">
+                  <i class="tf-icons mdi mdi-shield-check text-success me-2"></i>
+                  <span class="fw-medium">HIPAA Security</span>
+                </div>
+              </div>
+              <div class="col-auto">
+                <div class="d-flex align-items-center">
+                  <i class="tf-icons mdi mdi-image-multiple text-success me-2"></i>
+                  <span class="fw-medium">Multi-Modality</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+              <a href="{{ route('login') }}" class="btn btn-primary btn-lg">
+                <i class="tf-icons mdi mdi-login me-2"></i>Mulai Sekarang
+              </a>
+              <a href="https://wa.me/6285708251737" class="btn btn-outline-primary btn-lg">
+                <i class="tf-icons mdi mdi-whatsapp me-2"></i>Hubungi Kami
+              </a>
+            </div>
           </div>
           <div class="position-relative hero-animation-img">
             <a href="#!" >
               <div class="hero-dashboard-img text-center">
                 <img
-                  src="{{asset('assets/img/front-pages/landing-page/hero-dashboard-light.png')}}"
-                  alt="hero dashboard"
+                  src="{{asset('assets/img/front-pages/landing-page/telepacs-info.png')}}"
+                  alt="Telepacs DICOM Viewer Dashboard"
                   class="animation-img"
                   data-speed="2"
-                  data-app-light-img="front-pages/landing-page/hero-dashboard-light.png"
-                  data-app-dark-img="front-pages/landing-page/hero-dashboard-dark.png" />
-              </div>
+                  data-app-light-img="front-pages/landing-page/telepacs-info.png"
+                  data-app-dark-img="front-pages/landing-page/telepacs-info.png" />
+              <!-- </div>
               <div class="position-absolute hero-elements-img">
                 <img
                   src="{{asset('assets/img/front-pages/landing-page/hero-elements-light.png')}}"
-                  alt="hero elements"
+                  alt="Medical imaging elements"
                   class="animation-img"
                   data-speed="4"
                   data-app-light-img="front-pages/landing-page/hero-elements-light.png"
                   data-app-dark-img="front-pages/landing-page/hero-elements-dark.png" />
-              </div>
+              </div> -->
             </a>
           </div>
         </div>
       </section>
       <!-- Hero: End -->
 
-      <!-- Useful features: Start -->
-      <section id="service" class="section-py landing-features">
+      <!-- Core Features: Start -->
+      <section id="features" class="section-py landing-features">
         <div class="container">
           <h6 class="text-center fw-semibold d-flex justify-content-center align-items-center mb-4">
             <img
               src="{{asset('assets/img/front-pages/icons/section-tilte-icon.png')}}"
               alt="section title icon"
               class="me-2" />
-            <span class="text-uppercase">Our Services</span>
+            <span class="text-uppercase">Fitur Utama</span>
           </h6>
-          <h3 class="text-center mb-2"><span class="fw-bold">All-in-One Solution</span> to kickstart your next project</h3>
+          <h3 class="text-center mb-2"><span class="fw-bold">Platform DICOM Terpadu</span> untuk Radiologi Modern</h3>
           <p class="text-center fw-medium mb-3 mb-md-5 pb-3">
-            More than just tools — we provide ready-to-use concepts and applications so you can launch faster and smarter.
+            Telepacs menyediakan solusi lengkap untuk manajemen citra medis dengan standar DICOM internasional dan keamanan data terjamin.
           </p>
           <div class="features-icon-wrapper row gx-0 gy-4 g-sm-5">
             <div class="col-lg-4 col-sm-6 text-center features-icon-box">
               <div class="features-icon mb-3">
-                <img src="{{asset('assets/img/front-pages/icons/laptop-charging.png')}}" alt="laptop charging" />
+                <img src="{{asset('assets/img/front-pages/icons/laptop-charging.png')}}" alt="Advanced DICOM Viewer" />
               </div>
-              <h5 class="mb-2">Custom Development</h5>
+              <h5 class="mb-2">DICOM Viewer Canggih</h5>
               <p class="features-icon-description">
-                Tailor-made software solutions designed specifically for your business needs — ready to use without unnecessary features.
+                Viewer DICOM profesional dengan tools diagnostik lengkap: window/level, measurement, annotation, dan multi-planar reconstruction untuk analisis citra medis yang presisi.
               </p>
             </div>
             <div class="col-lg-4 col-sm-6 text-center features-icon-box">
               <div class="features-icon mb-3">
-                <img src="{{asset('assets/img/front-pages/icons/transition-up.png')}}" alt="transition up" />
+                <img src="{{asset('assets/img/front-pages/icons/transition-up.png')}}" alt="Secure Medical Storage" />
               </div>
-              <h5 class="mb-2">Profit-Sharing Partnership</h5>
+              <h5 class="mb-2">Penyimpanan Medis Aman</h5>
               <p class="features-icon-description">
-                Strategic collaboration to build products together, share profits, and achieve sustainable growth.
+                Storage terenkripsi dengan compliance HIPAA, backup otomatis, dan akses kontrol berbasis peran untuk melindungi data pasien dan citra medis sensitif.
               </p>
             </div>
             <div class="col-lg-4 col-sm-6 text-center features-icon-box">
               <div class="features-icon mb-3">
-                <img src="{{asset('assets/img/front-pages/icons/edit.png')}}" alt="edit" />
+                <img src="{{asset('assets/img/front-pages/icons/edit.png')}}" alt="Tele-radiology Platform" />
               </div>
-              <h5 class="mb-2">Tech Community</h5>
+              <h5 class="mb-2">Tele-radiologi Kolaboratif</h5>
               <p class="features-icon-description">
-                Building an adaptive IT community that stays ahead of global technology trends, learns together, and supports one another.
+                Platform kolaborasi real-time untuk konsultasi jarak jauh, second opinion, dan diskusi kasus dengan tim radiologi multi-lokasi untuk diagnosis yang lebih akurat.
+              </p>
+            </div>
+            <div class="col-lg-4 col-sm-6 text-center features-icon-box">
+              <div class="features-icon mb-3">
+                <img src="{{asset('assets/img/front-pages/icons/google-docs.png')}}" alt="Automated DICOM Processing" />
+              </div>
+              <h5 class="mb-2">Proses DICOM Otomatis</h5>
+              <p class="features-icon-description">
+                Ingestion otomatis, konversi JPEG2000, metadata extraction, dan indexing untuk alur kerja radiologi yang efisien tanpa intervensi manual.
+              </p>
+            </div>
+            <div class="col-lg-4 col-sm-6 text-center features-icon-box">
+              <div class="features-icon mb-3">
+                <img src="{{asset('assets/img/front-pages/icons/3d-select-solid.png')}}" alt="Multi-Modality Support" />
+              </div>
+              <h5 class="mb-2">Multi-Modality Support</h5>
+              <p class="features-icon-description">
+                Support lengkap untuk CT, MRI, X-Ray, Ultrasound, Mammography, PET-CT, dan Nuclear Medicine dengan viewer yang dioptimasi untuk setiap modality.
+              </p>
+            </div>
+            <div class="col-lg-4 col-sm-6 text-center features-icon-box">
+              <div class="features-icon mb-3">
+                <img src="{{asset('assets/img/front-pages/icons/lifebelt.png')}}" alt="HL7 Integration" />
+              </div>
+              <h5 class="mb-2">Integrasi HIS/RIS</h5>
+              <p class="features-icon-description">
+                Integrasi seamless dengan Hospital Information System (HIS) dan Radiology Information System (RIS) melalui HL7, FHIR, dan DICOM Worklist untuk alur kerja terpadu.
               </p>
             </div>
           </div>
         </div>
       </section>
-      <!-- Useful features: End -->
+      <!-- Core Features: End -->
+
+      <!-- Supported Modalities: Start -->
+      <section id="modalities" class="section-py bg-body landing-features">
+        <div class="container">
+          <h6 class="text-center fw-semibold d-flex justify-content-center align-items-center mb-4">
+            <img
+              src="{{asset('assets/img/front-pages/icons/section-tilte-icon.png')}}"
+              alt="section title icon"
+              class="me-2" />
+            <span class="text-uppercase">Modality Support</span>
+          </h6>
+          <h3 class="text-center mb-2"><span class="fw-bold">Support Lengkap</span> untuk Semua Jenis Pencitraan Medis</h3>
+          <p class="text-center fw-medium mb-3 mb-md-5 pb-3">
+            Platform Telepacs mendukung berbagai modality pencitraan medis dengan viewer yang dioptimasi untuk setiap jenis pemeriksaan.
+          </p>
+          <div class="row g-4">
+            <div class="col-md-3 col-6 text-center">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <div class="mb-3">
+                    <i class="tf-icons mdi mdi-atom text-primary" style="font-size: 2.5rem;"></i>
+                  </div>
+                  <h6 class="card-title">CT Scan</h6>
+                  <p class="card-text small">Computed Tomography dengan multi-planar reconstruction</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <div class="mb-3">
+                    <i class="tf-icons mdi mdi-magnet text-primary" style="font-size: 2.5rem;"></i>
+                  </div>
+                  <h6 class="card-title">MRI</h6>
+                  <p class="card-text small">Magnetic Resonance Imaging dengan advanced sequences</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <div class="mb-3">
+                    <i class="tf-icons mdi mdi-radiology text-primary" style="font-size: 2.5rem;"></i>
+                  </div>
+                  <h6 class="card-title">X-Ray</h6>
+                  <p class="card-text small">Digital radiography dengan contrast enhancement</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <div class="mb-3">
+                    <i class="tf-icons mdi mdi-water text-primary" style="font-size: 2.5rem;"></i>
+                  </div>
+                  <h6 class="card-title">Ultrasound</h6>
+                  <p class="card-text small">US imaging dengan Doppler dan 3D/4D capabilities</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <div class="mb-3">
+                    <i class="tf-icons mdi mdi-heart text-primary" style="font-size: 2.5rem;"></i>
+                  </div>
+                  <h6 class="card-title">Mammography</h6>
+                  <p class="card-text small">Digital mammography dengan CAD support</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <div class="mb-3">
+                    <i class="tf-icons mdi mdi-nuclear text-primary" style="font-size: 2.5rem;"></i>
+                  </div>
+                  <h6 class="card-title">Nuclear Medicine</h6>
+                  <p class="card-text small">PET-CT dan SPECT dengan fusion imaging</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <div class="mb-3">
+                    <i class="tf-icons mdi mdi-tooth text-primary" style="font-size: 2.5rem;"></i>
+                  </div>
+                  <h6 class="card-title">Dental</h6>
+                  <p class="card-text small">CBCT dan panoramic dental imaging</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <div class="mb-3">
+                    <i class="tf-icons mdi mdi-eye text-primary" style="font-size: 2.5rem;"></i>
+                  </div>
+                  <h6 class="card-title">Ophthalmology</h6>
+                  <p class="card-text small">Fundus photography dan OCT imaging</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Subtle CTA -->
+          <div class="text-center mt-5 pt-4">
+            <h5 class="mb-3">Siap untuk meningkatkan alur kerja radiologi Anda?</h5>
+            <p class="text-muted mb-4">Platform Telepacs mendukung semua modality yang Anda butuhkan dengan standar DICOM internasional</p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+              <a href="{{ route('login') }}" class="btn btn-primary">
+                <i class="tf-icons mdi mdi-play-circle me-2"></i>Mulai Gratis
+              </a>
+              <a href="https://wa.me/6285708251737" class="btn btn-outline-primary">
+                <i class="tf-icons mdi mdi-phone me-2"></i>Konsultasi
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Supported Modalities: End -->
+
+
 
       <!-- Real customers reviews: Start -->
       {{-- <section id="tools" class="section-py bg-body landing-reviews pb-0">
@@ -767,186 +950,7 @@
       </section> --}}
       <!-- Real customers reviews: End -->
 
-      <!-- CTA: Start -->
-      <section id="community" class="section-py border border-2 landing-cta p-lg-0 pb-0">
-        <div class="container">
-          <div class="row align-items-center gy-5 gy-lg-0">
-            <div class="col-lg-6 text-center text-lg-start">
-              <h6 class="h2 text-primary fw-bold mb-1">Learn, Share, and Connect</h6>
-              <p class="fw-medium mb-4">Be part of our vibrant community on Discord and grow your skills with peers.</p>
-              <a href="#!" class="btn btn-primary">
-                Join Now
-              </a>
-            </div>
-            <div class="col-lg-6 pt-lg-5">
-              <img
-                src="{{asset('assets/img/front-pages/landing-page/cta-dashboard.png')}}"
-                alt="cta dashboard"
-                class="img-fluid" />
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- CTA: End -->
 
-      <!-- FAQ: Start -->
-      <section id="faq" class="section-py bg-body landing-faq">
-        <div class="container bg-icon-right">
-          <h6 class="text-center fw-semibold d-flex justify-content-center align-items-center mb-4">
-            <img
-              src="{{asset('assets/img/front-pages/icons/section-tilte-icon.png')}}"
-              alt="section title icon"
-              class="me-2" />
-            <span class="text-uppercase">FAQ</span>
-          </h6>
-          <h3 class="text-center mb-2">Frequently asked<span class="fw-bold"> questions</span></h3>
-          <p class="text-center fw-medium mb-3 mb-md-5 pb-3">
-            Browse through these FAQs to find answers to commonly asked questions.
-          </p>
-          <div class="row gy-5">
-            <div class="col-lg-5">
-              <div class="text-center">
-                <img
-                  src="{{asset('assets/img/front-pages/landing-page/sitting-girl-with-laptop.png')}}"
-                  alt="sitting girl with laptop"
-                  class="faq-image" />
-              </div>
-            </div>
-            <div class="col-lg-7">
-              <div class="accordion" id="accordionFront">
-                <div class="accordion-item">
-                  <h2 class="accordion-header" id="head-One">
-                    <button
-                      type="button"
-                      class="accordion-button collapsed"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#accordionOne"
-                      aria-expanded="true"
-                      aria-controls="accordionOne">
-                      Where can I contact the MitsuTech team?
-                    </button>
-                  </h2>
-
-                  <div id="accordionOne" class="accordion-collapse collapse" data-bs-parent="#accordionFront">
-                    <div class="accordion-body">
-                      The MitsuTech team is available in person at three locations: Depok, Sidoarjo, and Surabaya.
-                      For online support, you can reach our Customer Service via WhatsApp at +62 857-0825-1737 or email us at help@mitrasupertech.id.
-                    </div>
-                  </div>
-                </div>
-                <div class="accordion-item">
-                  <h2 class="accordion-header" id="head-Two">
-                    <button
-                      type="button"
-                      class="accordion-button collapsed"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#accordionTwo"
-                      aria-expanded="false"
-                      aria-controls="accordionTwo">
-                      How does the deal process work at MitsuTech based on the business plan?
-                    </button>
-                  </h2>
-                  <div
-                    id="accordionTwo"
-                    class="accordion-collapse collapse"
-                    aria-labelledby="headingTwo"
-                    data-bs-parent="#accordionFront">
-                    <div class="accordion-body">
-                      For custom development projects, the process begins with an in-depth discussion to fully understand your needs.
-                      This is followed by a proposal, negotiation, and agreement.
-                      Once a down payment is made, development starts and continues until completion, culminating with a joint User Acceptance Testing (UAT) session before the final payment.
-                      <br>
-                      <br>
-                      In a profit-sharing partnership, we collaborate closely from the initial concept to agreeing on terms.
-                      Development and responsibilities are shared, and profits are distributed according to agreed percentages as the product grows.
-                      <br>
-                      <br>
-                      Joining the community is simple: connect to our Discord server and create an account on the MitsuTech gamification platform to start engaging, learning, and collaborating with peers.
-                    </div>
-                  </div>
-                </div>
-                <div class="accordion-item active">
-                  <h2 class="accordion-header" id="head-Three">
-                    <button
-                      type="button"
-                      class="accordion-button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#accordionThree"
-                      aria-expanded="true"
-                      aria-controls="accordionThree">
-                      What do I get from custom development services?
-                    </button>
-                  </h2>
-                  <div
-                    id="accordionThree"
-                    class="accordion-collapse collapse show"
-                    aria-labelledby="headingThree"
-                    data-bs-parent="#accordionFront">
-                    <div class="accordion-body">
-                      Choosing our custom development services means working with a professional team delivering software tailored to your business needs.
-                      You’ll receive well-structured source code along with project management and collaboration tools to ensure smooth development and easy handover to your IT team.
-                      <br>
-                      <br>
-                      We provide comprehensive documentation to support future maintenance and assist with domain setup and hosting to get your application live.
-                      Additionally, ongoing support and guidance are available to help you maximize your investment’s value.
-                    </div>
-                  </div>
-                </div>
-                <div class="accordion-item">
-                  <h2 class="accordion-header" id="head-Four">
-                    <button
-                      type="button"
-                      class="accordion-button collapsed"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#accordionFour"
-                      aria-expanded="false"
-                      aria-controls="accordionFour">
-                      What do I get from the profit sharing partnership?
-                    </button>
-                  </h2>
-                  <div
-                    id="accordionFour"
-                    class="accordion-collapse collapse"
-                    aria-labelledby="headingFour"
-                    data-bs-parent="#accordionFront">
-                    <div class="accordion-body">
-                      Our profit-sharing model lets you participate in exciting IT projects without upfront capital.
-                      You bring your ideas or skills, and we handle development and costs.
-                      Once the product starts generating revenue, profits are fairly shared.
-                      It’s an excellent way to get involved and grow together, even if you don’t yet have investment funds.
-                    </div>
-                  </div>
-                </div>
-                <div class="accordion-item">
-                  <h2 class="accordion-header" id="head-Five">
-                    <button
-                      type="button"
-                      class="accordion-button collapsed"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#accordionFive"
-                      aria-expanded="false"
-                      aria-controls="accordionFive">
-                      What do I gain by joining the community?
-                    </button>
-                  </h2>
-                  <div
-                    id="accordionFive"
-                    class="accordion-collapse collapse"
-                    aria-labelledby="headingFive"
-                    data-bs-parent="#accordionFront">
-                    <div class="accordion-body">
-                      By joining our community, you gain access to a vibrant network of like-minded IT professionals and enthusiasts.
-                      It’s a place to learn the latest technology trends, share knowledge, collaborate on projects, and receive peer support.
-                      Being part of this community helps you grow your skills, expand your network, and stay ahead in the ever-evolving tech landscape.
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- FAQ: End -->
     </div>
 
     <!-- / Sections:End -->
@@ -1020,10 +1024,10 @@
                     </svg>
                   </span>
                 </span>
-                <span class="app-brand-text demo footer-link fw-bold">MitsuTech</span>
+                <span class="app-brand-text demo footer-link fw-bold">Telepacs</span>
               </a>
               <p class="footer-text footer-logo-description mb-4">
-                PPSI 25.1, Platform Telepacs mata kuliah PPSI.
+                Platform DICOM Imaging terdepan untuk radiologi modern. Solusi lengkap manajemen citra medis dengan standar internasional dan keamanan terjamin.
               </p>
               {{-- <form>
                 <div class="d-flex mt-2 gap-3">
@@ -1036,33 +1040,49 @@
               </form> --}}
             </div>
             <div class="col-lg-2 col-md-4 col-sm-6">
-              <h6 class="footer-title mb-4">Informations</h6>
+              <h6 class="footer-title mb-4">Platform</h6>
               <ul class="list-unstyled mb-0">
                 <li class="mb-3">
-                  <a href="#!"  class="footer-link">News & Updates</a>
+                  <a href="#features"  class="footer-link">Fitur Utama</a>
                 </li>
-                {{-- <li>
-                  <a href="#!"  class="footer-link">Artificial Intelligence</a>
-                </li> --}}
+                <li class="mb-3">
+                  <a href="#modalities"  class="footer-link">Modality Support</a>
+                </li>
               </ul>
             </div>
             <div class="col-lg-2 col-md-4 col-sm-6">
-              <h6 class="footer-title mb-4">Important Link</h6>
+              <h6 class="footer-title mb-4">Resources</h6>
               <ul class="list-unstyled mb-0">
                 <li class="mb-3">
-                  <a href="{{ route('login') }}" class="footer-link">Admin Panel</a>
-                  {{-- <span class="badge rounded-pill bg-primary ms-2">New</span> --}}
+                  <a href="{{ route('login') }}" class="footer-link">Login</a>
+                </li>
+                <li class="mb-3">
+                  <a href="https://wa.me/6285708251737" class="footer-link">Support</a>
                 </li>
               </ul>
             </div>
             <div class="col-lg-3 col-md-4">
-              <h6 class="footer-title mb-4">Download Our App</h6>
-              {{-- <a href="javascript:void(0);" class="d-block footer-link mb-3 pb-2"
-                ><img src="{{asset('assets/img/front-pages/landing-page/apple-icon.png')}}" alt="apple icon"
-              /></a> --}}
-              <a href="javascript:void(0);" class="d-block footer-link"
-                ><img src="{{asset('assets/img/front-pages/landing-page/google-play-icon.png')}}" alt="google play icon"
-              /></a>
+              <h6 class="footer-title mb-4">Hubungi Kami</h6>
+              <ul class="list-unstyled mb-0">
+                <li class="mb-3">
+                  <div class="d-flex align-items-center">
+                    <i class="tf-icons mdi mdi-whatsapp text-success me-2"></i>
+                    <a href="https://wa.me/6285708251737" class="footer-link">+62 857-0825-1737</a>
+                  </div>
+                </li>
+                <li class="mb-3">
+                  <div class="d-flex align-items-center">
+                    <i class="tf-icons mdi mdi-email text-primary me-2"></i>
+                    <a href="mailto:info@telepacs.id" class="footer-link">info@telepacs.id</a>
+                  </div>
+                </li>
+                <li class="mb-3">
+                  <div class="d-flex align-items-center">
+                    <i class="tf-icons mdi mdi-web text-info me-2"></i>
+                    <span class="footer-link">www.telepacs.id</span>
+                  </div>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -1076,7 +1096,7 @@
               <script>
                 document.write(new Date().getFullYear());
               </script>
-              Developer. All rights reserved.
+              Telepacs. All rights reserved. | Platform DICOM Imaging untuk Radiologi Modern
             </span>
           </div>
           <div>
