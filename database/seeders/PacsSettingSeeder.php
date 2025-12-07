@@ -49,7 +49,7 @@ class PacsSettingSeeder extends Seeder
             ],
             [
                 'group' => GroupSettingEnum::pacs_connection->value,
-                'sequence' => 11,
+                'sequence' => 4,
                 'key' => 'pacs_description',
                 'name' => 'PACS Description',
                 'description' => 'Description for the PACS Server configuration.',
@@ -61,7 +61,7 @@ class PacsSettingSeeder extends Seeder
             // === TELEPACS APP CONFIG (Laravel) ===
             [
                 'group' => GroupSettingEnum::cloud_connection->value,
-                'sequence' => 4,
+                'sequence' => 5,
                 'key' => 'telepacs_ae_title',
                 'name' => 'TelePACS AE Title',
                 'description' => 'AE Title used by the Laravel application to identify itself in DICOM transactions.',
@@ -71,7 +71,7 @@ class PacsSettingSeeder extends Seeder
             ],
             [
                 'group' => GroupSettingEnum::cloud_connection->value,
-                'sequence' => 5,
+                'sequence' => 6,
                 'key' => 'telepacs_ip',
                 'name' => 'TelePACS IP Address',
                 'description' => 'The IP address of the Laravel application, used when other systems initiate DICOM communication.',
@@ -81,7 +81,7 @@ class PacsSettingSeeder extends Seeder
             ],
             [
                 'group' => GroupSettingEnum::cloud_connection->value,
-                'sequence' => 6,
+                'sequence' => 7,
                 'key' => 'telepacs_port',
                 'name' => 'TelePACS Port',
                 'description' => 'Network port associated with the Laravel app, if used for API-based DICOM communication.',
@@ -91,7 +91,7 @@ class PacsSettingSeeder extends Seeder
             ],
             [
                 'group' => GroupSettingEnum::cloud_connection->value,
-                'sequence' => 10,
+                'sequence' => 8,
                 'key' => 'telepacs_description',
                 'name' => 'TelePACS Description',
                 'description' => 'Description for the TelePACS Admin Panel configuration.',
@@ -103,7 +103,7 @@ class PacsSettingSeeder extends Seeder
             // === DICOM LISTENER CONFIG (Python/Flask service) ===
             [
                 'group' => GroupSettingEnum::middleware_connection->value,
-                'sequence' => 7,
+                'sequence' => 9,
                 'key' => 'listener_ae_title',
                 'name' => 'Listener AE Title',
                 'description' => 'AE Title of the DICOM listener service that receives incoming DICOM files (C-STORE SCP).',
@@ -113,7 +113,7 @@ class PacsSettingSeeder extends Seeder
             ],
             [
                 'group' => GroupSettingEnum::middleware_connection->value,
-                'sequence' => 8,
+                'sequence' => 10,
                 'key' => 'listener_ip',
                 'name' => 'Listener IP Address',
                 'description' => 'The IP address of the DICOM listener service (Python/Flask) used for receiving C-STORE requests.',
@@ -123,7 +123,7 @@ class PacsSettingSeeder extends Seeder
             ],
             [
                 'group' => GroupSettingEnum::middleware_connection->value,
-                'sequence' => 9,
+                'sequence' => 11,
                 'key' => 'listener_port',
                 'name' => 'Listener Port',
                 'description' => 'Port number where the DICOM listener service is running (e.g., 11112).',

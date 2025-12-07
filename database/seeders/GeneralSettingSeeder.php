@@ -40,7 +40,7 @@ class GeneralSettingSeeder extends Seeder
             ],
             [
                 'group' => GroupSettingEnum::general->value,
-                'sequence' => 4,
+                'sequence' => 3,
                 'key' => 'delete_schedule',
                 'name' => 'Delete schedule',
                 'description' => 'Determines how frequently the system automatically deletes DICOM data from cloud.',
