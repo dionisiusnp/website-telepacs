@@ -123,4 +123,8 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'provider' => [
+        Laravel\Passport\PassportServiceProvider::class,
+    ],
+
 ];
