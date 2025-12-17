@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained('users')->onDelete('cascade');
 
-            // DICOM core
+            // DICOM core 
             $table->string('patient_id')->unique(); // (0010,0020)
             $table->string('name_dicom')->nullable(); // (0010,0010)
             $table->string('other_patient_ids')->nullable(); // (0010,1000)

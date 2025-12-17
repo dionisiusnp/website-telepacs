@@ -62,7 +62,7 @@
     </li>
 
     <li class="menu-item">
-      <a href="#!" class="menu-link">
+      <a href="{{ route('patients.index') }}" class="menu-link">
         <i class="menu-icon tf-icons mdi mdi-dots-horizontal"></i>
         <div data-i18n="Patients">Patients</div>
       </a>
