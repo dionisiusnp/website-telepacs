@@ -50,7 +50,7 @@ class PatientService
             ->select([
                 'patients.*',
                 'users.name',
-                'users.phone',
+                'users.phone', 
                 'users.is_active',
             ])
             ->join('users', 'users.id', '=', 'patients.user_id')

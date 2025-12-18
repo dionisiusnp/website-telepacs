@@ -16,7 +16,7 @@ import os, subprocess, requests, time
 # ---------------------------
 # KONFIGURASI DASAR
 # ---------------------------
-LARAVEL_BASE_URL = "http://127.0.0.1:8000"
+LARAVEL_BASE_URL = "http://127.0.0.1:8001"
 LARAVEL_SETTINGS_API = f"{LARAVEL_BASE_URL}/api/dicom/settings"
 LARAVEL_IMPORT_API = f"{LARAVEL_BASE_URL}/api/dicom/import"
 STORAGE_PATH = "/var/www/html/storage/app/dicom"

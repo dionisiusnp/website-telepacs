@@ -15,7 +15,7 @@ class SeriesService
      * Create a new class instance.
      */
     public function __construct(Series $series)
-    {
+    { 
         $this->model = $series;
     }
     
