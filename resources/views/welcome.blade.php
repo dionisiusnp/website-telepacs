@@ -13,7 +13,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
-    <title>RS PPSI 25.1</title>
+    <title>TelePACS</title>
 
     <meta name="description" content="" />
 
@@ -137,7 +137,7 @@
                 </svg>
               </span>
             </span>
-            <span class="app-brand-text demo menu-text fw-bold ms-2 ps-1">PPSI 25.1</span>
+            <span class="app-brand-text demo menu-text fw-bold ms-2 ps-1">TelePACS</span>
           </a>
         </div>
         <!-- Menu logo wrapper: End -->
@@ -176,7 +176,7 @@
           <li>
             <a href="https://wa.me/6285708251737" class="btn btn-primary" 
               ><span class="tf-icons mdi mdi-whatsapp me-md-1"></span
-              ><span class="d-none d-md-block">Connect with Us</span></a
+              ><span class="d-none d-md-block">Contact Admin</span></a
             >
           </li>
           <!-- navbar button: End -->
@@ -193,17 +193,18 @@
       <section id="home" class="section-py landing-hero">
         <div class="container">
           <div class="hero-text-box text-center">
-            <h1 class="text-primary hero-title">Ini Halaman Utama Aplikasi Telepacs</h1>
+            <h1 class="text-primary hero-title"> Welcome To TelePACS</h1>
             <h2 class="h6 mb-4 pb-1 lh-lg">
-              Telepacssssss.
+              A digital platform for managing and displaying radiology results quickly, securely, and efficiently.
+              Now doctors and patients can access medical data anytime, anywhere.
             </h2>
-            <a href="#!" class="btn btn-primary">Get Your Special Offer</a>
+            <a href="#!" class="btn btn-primary">Go to Admin Panel</a>
           </div>
           <div class="position-relative hero-animation-img">
             <a href="#!" >
               <div class="hero-dashboard-img text-center">
                 <img
-                  src="{{asset('assets/img/front-pages/landing-page/hero-dashboard-light.png')}}"
+                  src="{{asset('assets/img/front-pages/landing-page/radiologi.png')}}"
                   alt="hero dashboard"
                   class="animation-img"
                   data-speed="2"
@@ -233,38 +234,37 @@
               src="{{asset('assets/img/front-pages/icons/section-tilte-icon.png')}}"
               alt="section title icon"
               class="me-2" />
-            <span class="text-uppercase">Our Services</span>
+            <span class="text-uppercase">Our Services / Features</span>
           </h6>
-          <h3 class="text-center mb-2"><span class="fw-bold">All-in-One Solution</span> to kickstart your next project</h3>
+          <h3 class="text-center mb-2"><span class="fw-bold">All-in-One Radiology Platform</span> for Smarter Healthcare</h3>
           <p class="text-center fw-medium mb-3 mb-md-5 pb-3">
-            More than just tools — we provide ready-to-use concepts and applications so you can launch faster and smarter.
+            More than just a medical image storage system — TelePACS.
           </p>
           <div class="features-icon-wrapper row gx-0 gy-4 g-sm-5">
             <div class="col-lg-4 col-sm-6 text-center features-icon-box">
               <div class="features-icon mb-3">
                 <img src="{{asset('assets/img/front-pages/icons/laptop-charging.png')}}" alt="laptop charging" />
               </div>
-              <h5 class="mb-2">Custom Development</h5>
+              <h5 class="mb-2">Intelligent Image Managementn</h5>
               <p class="features-icon-description">
-                Tailor-made software solutions designed specifically for your business needs — ready to use without unnecessary features.
-              </p>
+                TelePACS supports various DICOM formats with an efficient compression system, ensuring that every data is stored in the best quality without filling up storage space.
             </div>
             <div class="col-lg-4 col-sm-6 text-center features-icon-box">
               <div class="features-icon mb-3">
                 <img src="{{asset('assets/img/front-pages/icons/transition-up.png')}}" alt="transition up" />
               </div>
-              <h5 class="mb-2">Profit-Sharing Partnership</h5>
+              <h5 class="mb-2">Seamless Integration</h5>
               <p class="features-icon-description">
-                Strategic collaboration to build products together, share profits, and achieve sustainable growth.
+               The process of collecting and distributing test results is automated — saving time, without manual errors, and ready to be accessed whenever needed.
               </p>
             </div>
             <div class="col-lg-4 col-sm-6 text-center features-icon-box">
               <div class="features-icon mb-3">
                 <img src="{{asset('assets/img/front-pages/icons/edit.png')}}" alt="edit" />
               </div>
-              <h5 class="mb-2">Tech Community</h5>
+              <h5 class="mb-2">Data Security & Compliance</h5>
               <p class="features-icon-description">
-                Building an adaptive IT community that stays ahead of global technology trends, learns together, and supports one another.
+                Each patient's data is protected with encryption and role-based access control.
               </p>
             </div>
           </div>
@@ -768,186 +768,194 @@
       <!-- Real customers reviews: End -->
 
       <!-- CTA: Start -->
-      <section id="community" class="section-py border border-2 landing-cta p-lg-0 pb-0">
-        <div class="container">
-          <div class="row align-items-center gy-5 gy-lg-0">
-            <div class="col-lg-6 text-center text-lg-start">
-              <h6 class="h2 text-primary fw-bold mb-1">Learn, Share, and Connect</h6>
-              <p class="fw-medium mb-4">Be part of our vibrant community on Discord and grow your skills with peers.</p>
-              <a href="#!" class="btn btn-primary">
-                Join Now
-              </a>
-            </div>
-            <div class="col-lg-6 pt-lg-5">
-              <img
-                src="{{asset('assets/img/front-pages/landing-page/cta-dashboard.png')}}"
-                alt="cta dashboard"
-                class="img-fluid" />
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- CTA: End -->
+<section id="community" class="section-py border border-2 landing-cta p-lg-0 pb-0">
+  <div class="container">
+    <div class="row align-items-center gy-5 gy-lg-0">
+      <div class="col-lg-6 text-center text-lg-start">
+        <h6 class="h2 text-primary fw-bold mb-1">Connect and Collaborate Smarter</h6>
+        <p class="fw-medium mb-4">
+          With TelePACS, medical personnel can share knowledge, discuss radiology results, 
+          and improve competency through seamless digital collaboration.
+        </p>
+        <a 
+          href="https://wa.me/6285708251737" 
+          class="btn btn-primary d-inline-flex align-items-center"
+          target="_blank"
+        >
+          <i class="mdi mdi-whatsapp me-2 text-white"></i>
+          <span class="text-white">Contact Admin via WhatsApp</span>
+        </a>
+      </div>
+      <div class="col-lg-6 pt-lg-5 text-center">
+        <img
+          src="{{ asset('assets/img/front-pages/landing-page/cta-dashboard3.png') }}"
+          alt="cta dashboard"
+          class="img-fluid"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CTA: End -->
 
       <!-- FAQ: Start -->
-      <section id="faq" class="section-py bg-body landing-faq">
-        <div class="container bg-icon-right">
-          <h6 class="text-center fw-semibold d-flex justify-content-center align-items-center mb-4">
-            <img
-              src="{{asset('assets/img/front-pages/icons/section-tilte-icon.png')}}"
-              alt="section title icon"
-              class="me-2" />
-            <span class="text-uppercase">FAQ</span>
-          </h6>
-          <h3 class="text-center mb-2">Frequently asked<span class="fw-bold"> questions</span></h3>
-          <p class="text-center fw-medium mb-3 mb-md-5 pb-3">
-            Browse through these FAQs to find answers to commonly asked questions.
-          </p>
-          <div class="row gy-5">
-            <div class="col-lg-5">
-              <div class="text-center">
-                <img
-                  src="{{asset('assets/img/front-pages/landing-page/sitting-girl-with-laptop.png')}}"
-                  alt="sitting girl with laptop"
-                  class="faq-image" />
+<section id="faq" class="section-py bg-body landing-faq">
+  <div class="container bg-icon-right">
+    <h6 class="text-center fw-semibold d-flex justify-content-center align-items-center mb-4">
+      <img
+        src="{{asset('assets/img/front-pages/icons/section-tilte-icon.png')}}"
+        alt="section title icon"
+        class="me-2" />
+      <span class="text-uppercase">FAQ</span>
+    </h6>
+    <h3 class="text-center mb-2">Frequently Asked<span class="fw-bold"> Questions</span></h3>
+    <p class="text-center fw-medium mb-3 mb-md-5 pb-3">
+      Find quick answers about TelePACS — the smart, secure, and efficient digital radiology platform.
+    </p>
+
+    <div class="row gy-5">
+      <div class="col-lg-5">
+        <div class="text-center">
+          <img
+            src="{{asset('assets/img/front-pages/landing-page/sitting-girl-with-laptop2.png')}}"
+            alt="faq telepacs illustration"
+            class="faq-image" />
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="accordion" id="accordionFront">
+          <!-- FAQ 1 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="head-One">
+              <button
+                type="button"
+                class="accordion-button"
+                data-bs-toggle="collapse"
+                data-bs-target="#accordionOne"
+                aria-expanded="true"
+                aria-controls="accordionOne">
+                What is TelePACS?
+              </button>
+            </h2>
+            <div id="accordionOne" class="accordion-collapse collapse show" data-bs-parent="#accordionFront">
+              <div class="accordion-body">
+                TelePACS (Telemedicine Picture Archiving and Communication System) is a cloud-based radiology system
+                that allows hospitals and doctors to store, access, and share DICOM images securely.
+                The system replaces physical CDs with a faster and safer digital platform accessible anytime, anywhere.
               </div>
             </div>
-            <div class="col-lg-7">
-              <div class="accordion" id="accordionFront">
-                <div class="accordion-item">
-                  <h2 class="accordion-header" id="head-One">
-                    <button
-                      type="button"
-                      class="accordion-button collapsed"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#accordionOne"
-                      aria-expanded="true"
-                      aria-controls="accordionOne">
-                      Where can I contact the MitsuTech team?
-                    </button>
-                  </h2>
+          </div>
 
-                  <div id="accordionOne" class="accordion-collapse collapse" data-bs-parent="#accordionFront">
-                    <div class="accordion-body">
-                      The MitsuTech team is available in person at three locations: Depok, Sidoarjo, and Surabaya.
-                      For online support, you can reach our Customer Service via WhatsApp at +62 857-0825-1737 or email us at help@mitrasupertech.id.
-                    </div>
-                  </div>
-                </div>
-                <div class="accordion-item">
-                  <h2 class="accordion-header" id="head-Two">
-                    <button
-                      type="button"
-                      class="accordion-button collapsed"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#accordionTwo"
-                      aria-expanded="false"
-                      aria-controls="accordionTwo">
-                      How does the deal process work at MitsuTech based on the business plan?
-                    </button>
-                  </h2>
-                  <div
-                    id="accordionTwo"
-                    class="accordion-collapse collapse"
-                    aria-labelledby="headingTwo"
-                    data-bs-parent="#accordionFront">
-                    <div class="accordion-body">
-                      For custom development projects, the process begins with an in-depth discussion to fully understand your needs.
-                      This is followed by a proposal, negotiation, and agreement.
-                      Once a down payment is made, development starts and continues until completion, culminating with a joint User Acceptance Testing (UAT) session before the final payment.
-                      <br>
-                      <br>
-                      In a profit-sharing partnership, we collaborate closely from the initial concept to agreeing on terms.
-                      Development and responsibilities are shared, and profits are distributed according to agreed percentages as the product grows.
-                      <br>
-                      <br>
-                      Joining the community is simple: connect to our Discord server and create an account on the MitsuTech gamification platform to start engaging, learning, and collaborating with peers.
-                    </div>
-                  </div>
-                </div>
-                <div class="accordion-item active">
-                  <h2 class="accordion-header" id="head-Three">
-                    <button
-                      type="button"
-                      class="accordion-button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#accordionThree"
-                      aria-expanded="true"
-                      aria-controls="accordionThree">
-                      What do I get from custom development services?
-                    </button>
-                  </h2>
-                  <div
-                    id="accordionThree"
-                    class="accordion-collapse collapse show"
-                    aria-labelledby="headingThree"
-                    data-bs-parent="#accordionFront">
-                    <div class="accordion-body">
-                      Choosing our custom development services means working with a professional team delivering software tailored to your business needs.
-                      You’ll receive well-structured source code along with project management and collaboration tools to ensure smooth development and easy handover to your IT team.
-                      <br>
-                      <br>
-                      We provide comprehensive documentation to support future maintenance and assist with domain setup and hosting to get your application live.
-                      Additionally, ongoing support and guidance are available to help you maximize your investment’s value.
-                    </div>
-                  </div>
-                </div>
-                <div class="accordion-item">
-                  <h2 class="accordion-header" id="head-Four">
-                    <button
-                      type="button"
-                      class="accordion-button collapsed"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#accordionFour"
-                      aria-expanded="false"
-                      aria-controls="accordionFour">
-                      What do I get from the profit sharing partnership?
-                    </button>
-                  </h2>
-                  <div
-                    id="accordionFour"
-                    class="accordion-collapse collapse"
-                    aria-labelledby="headingFour"
-                    data-bs-parent="#accordionFront">
-                    <div class="accordion-body">
-                      Our profit-sharing model lets you participate in exciting IT projects without upfront capital.
-                      You bring your ideas or skills, and we handle development and costs.
-                      Once the product starts generating revenue, profits are fairly shared.
-                      It’s an excellent way to get involved and grow together, even if you don’t yet have investment funds.
-                    </div>
-                  </div>
-                </div>
-                <div class="accordion-item">
-                  <h2 class="accordion-header" id="head-Five">
-                    <button
-                      type="button"
-                      class="accordion-button collapsed"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#accordionFive"
-                      aria-expanded="false"
-                      aria-controls="accordionFive">
-                      What do I gain by joining the community?
-                    </button>
-                  </h2>
-                  <div
-                    id="accordionFive"
-                    class="accordion-collapse collapse"
-                    aria-labelledby="headingFive"
-                    data-bs-parent="#accordionFront">
-                    <div class="accordion-body">
-                      By joining our community, you gain access to a vibrant network of like-minded IT professionals and enthusiasts.
-                      It’s a place to learn the latest technology trends, share knowledge, collaborate on projects, and receive peer support.
-                      Being part of this community helps you grow your skills, expand your network, and stay ahead in the ever-evolving tech landscape.
-                    </div>
-                  </div>
-                </div>
+          <!-- FAQ 2 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="head-Two">
+              <button
+                type="button"
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#accordionTwo"
+                aria-expanded="false"
+                aria-controls="accordionTwo">
+                Who can access TelePACS?
+              </button>
+            </h2>
+            <div
+              id="accordionTwo"
+              class="accordion-collapse collapse"
+              aria-labelledby="headingTwo"
+              data-bs-parent="#accordionFront">
+              <div class="accordion-body">
+                Access is restricted to authorized users such as radiologists, doctors, and hospital administrators.
+                Each user has a secure login with role-based access control to ensure data privacy and patient confidentiality.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="head-Three">
+              <button
+                type="button"
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#accordionThree"
+                aria-expanded="false"
+                aria-controls="accordionThree">
+                How does TelePACS handle patient data securely?
+              </button>
+            </h2>
+            <div
+              id="accordionThree"
+              class="accordion-collapse collapse"
+              aria-labelledby="headingThree"
+              data-bs-parent="#accordionFront">
+              <div class="accordion-body">
+                All patient data is encrypted during transmission and storage.
+                Access to sensitive medical records follows hospital-level security standards and is logged for audit tracking.
+                Additionally, system backups ensure data integrity and disaster recovery readiness.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="head-Four">
+              <button
+                type="button"
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#accordionFour"
+                aria-expanded="false"
+                aria-controls="accordionFour">
+                Can TelePACS be integrated with hospital systems?
+              </button>
+            </h2>
+            <div
+              id="accordionFour"
+              class="accordion-collapse collapse"
+              aria-labelledby="headingFour"
+              data-bs-parent="#accordionFront">
+              <div class="accordion-body">
+                Yes, TelePACS supports integration with Hospital Information Systems (HIS) and Electronic Medical Records (EMR)
+                using standardized APIs. This allows automatic synchronization of patient data and seamless workflow across departments.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="head-Five">
+              <button
+                type="button"
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#accordionFive"
+                aria-expanded="false"
+                aria-controls="accordionFive">
+                How can I contact the TelePACS support team?
+              </button>
+            </h2>
+            <div
+              id="accordionFive"
+              class="accordion-collapse collapse"
+              aria-labelledby="headingFive"
+              data-bs-parent="#accordionFront">
+              <div class="accordion-body">
+                You can contact our TelePACS support team directly via WhatsApp at 
+                <a href="https://wa.me/6285708251737" target="_blank" class="text-primary fw-semibold">+62 857-0825-1737</a>
+                or email us at <a href="mailto:support@telepacs.com" class="text-primary fw-semibold">support@telepacs.com</a>.
+                Our team is ready to assist hospitals, radiologists, and patients for technical or operational support.
               </div>
             </div>
           </div>
         </div>
-      </section>
-      <!-- FAQ: End -->
+      </div>
     </div>
+  </div>
+</section>
+<!-- FAQ: End -->
+
 
     <!-- / Sections:End -->
 
@@ -1020,10 +1028,10 @@
                     </svg>
                   </span>
                 </span>
-                <span class="app-brand-text demo footer-link fw-bold">MitsuTech</span>
+                <span class="app-brand-text demo footer-link fw-bold">TelePACS</span>
               </a>
               <p class="footer-text footer-logo-description mb-4">
-                PPSI 25.1, Platform Telepacs mata kuliah PPSI.
+                TelePACS is a cloud-based digital radiology platform developed in the PPSI 25.1 course to support modern healthcare innovation.
               </p>
               {{-- <form>
                 <div class="d-flex mt-2 gap-3">
@@ -1036,34 +1044,39 @@
               </form> --}}
             </div>
             <div class="col-lg-2 col-md-4 col-sm-6">
-              <h6 class="footer-title mb-4">Informations</h6>
+              <h6 class="footer-title mb-4">Digital Radiology System</h6>
               <ul class="list-unstyled mb-0">
                 <li class="mb-3">
-                  <a href="#!"  class="footer-link">News & Updates</a>
+                  <a href="#!"  class="footer-link">Cloud Storage Integration</a>
                 </li>
                 {{-- <li>
-                  <a href="#!"  class="footer-link">Artificial Intelligence</a>
+                  <a href="#!"  class="footer-link">Secure Access for Hospitals</a>
                 </li> --}}
               </ul>
             </div>
             <div class="col-lg-2 col-md-4 col-sm-6">
               <h6 class="footer-title mb-4">Important Link</h6>
               <ul class="list-unstyled mb-0">
-                <li class="mb-3">
-                  <a href="{{ route('login') }}" class="footer-link">Admin Panel</a>
-                  {{-- <span class="badge rounded-pill bg-primary ms-2">New</span> --}}
-                </li>
+               <li class="mb-3">
+                <a href="{{ route('login') }}" class="footer-link">Admin Panel</a>
+                {{-- <span class="badge rounded-pill bg-primary ms-2">New</span> --}}
+              </li>
               </ul>
             </div>
             <div class="col-lg-3 col-md-4">
-              <h6 class="footer-title mb-4">Download Our App</h6>
-              {{-- <a href="javascript:void(0);" class="d-block footer-link mb-3 pb-2"
-                ><img src="{{asset('assets/img/front-pages/landing-page/apple-icon.png')}}" alt="apple icon"
-              /></a> --}}
-              <a href="javascript:void(0);" class="d-block footer-link"
-                ><img src="{{asset('assets/img/front-pages/landing-page/google-play-icon.png')}}" alt="google play icon"
-              /></a>
-            </div>
+              <h6 class="footer-title mb-4">Contact</h6>
+              <p class="footer-text mb-1">
+               Need support? Contact us:
+               </p>
+              <p class="footer-text mb-0">
+              <i class="mdi mdi-whatsapp text-primary me-1"></i>
+              <a href="https://wa.me/6285708251737" target="_blank" class="footer-link">+62 857-0825-1737</a>
+            </p>
+            <p class="footer-text mb-0">
+              <i class="mdi mdi-email-outline text-primary me-1"></i>
+              <a href="mailto:support@telepacs.com" class="footer-link">support@telepacs.com</a>
+            </p>
+          </div>
           </div>
         </div>
       </div>
