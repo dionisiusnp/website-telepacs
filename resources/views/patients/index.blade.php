@@ -39,6 +39,5 @@
 @push('scripts')
     <script>
         var dataUrl = "{{ route('patients.index') }}";
-        var formAdd = "{{ route('patients.create') }}";
     </script>
 @endpush

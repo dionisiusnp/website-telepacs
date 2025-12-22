@@ -4,6 +4,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DicomController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SeriesController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\StudyController;
@@ -36,7 +37,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('studies', StudyController::class);
     Route::resource('instances', StudyController::class);
     Route::resource('/patients', PatientController::class);
-    
+    Route::resource('/series', SeriesController::class);
+
 });
 
 // Endpoint untuk ingest DICOM via API
