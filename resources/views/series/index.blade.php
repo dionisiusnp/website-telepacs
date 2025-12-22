@@ -11,24 +11,25 @@
         <div class="card-header">
             <h5 class="card-title">Filter</h5>
             <div class="d-flex justify-content-between align-items-center row py-3 gap-3 gap-md-0">
-                <div class="col-md-4 patients_status"></div>
+                <div class="col-md-4 series_status"></div>
                 {{-- <div class="col-md-4 user_category"></div>
                 <div class="col-md-4 user_stock"></div> --}}
             </div>
         </div>
         <div class="card-datatable table-responsive">
-            <table class="datatables-patien table">
+            <table class="datatables-series table">
                 <thead class="table-light">
                     <tr>
                         <th></th>
                         <th></th>
-                        <th>Series Number</th>
-                        <th>Modality</th>
-                        <th>Series Description</th>
-                        <th>Body Part</th>
-                        <th>Instance count</th>
-                        <th>Multiframe</th>
-                        <th>Series Data</th>
+                        <th>series number</th>
+                        <th>modality</th>
+                        <th>series description</th>
+                        <th>body part examined</th>
+                        <th>instance count</th>
+                        <th>multiframe</th>
+                        <th>series date</th>
+                        <th>created at</th>
                         <th>actions</th>
                     </tr>
                 </thead>

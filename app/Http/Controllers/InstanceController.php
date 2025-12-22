@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Instance;
 use Illuminate\Http\Request;
+use Yajra\DataTables\Facades\DataTables;
 
 class InstanceController extends Controller
 {
@@ -12,18 +13,16 @@ class InstanceController extends Controller
      */
     public function index(Request $request)
     {
-        // Jika diakses dari Series detail (filter berdasarkan series_id)
-        $seriesId = $request->get('series_id');
-
-        $instances = Instance::query()
-            ->when($seriesId, fn($q) => $q->where('series_id', $seriesId))
-            ->orderBy('instance_number')
-            ->paginate(10);
-
-        $totalInstances = Instance::count();
-        $convertedCount = Instance::where('converted', true)->count();
-
-        return view('instances.index', compact('instances', 'totalInstances', 'convertedCount'));
+        if ($request->ajax()){
+            $query = Instance::select(['id', 'series_number', 'modality', 'series_description', 'body_part_examined', 'instance_count', 'is_multiframe', 'series_date', 'created_at'])
+            ->orderBy('series_number');
+            return DataTables::of($query)
+                ->editColumn('created_at', function ($instance) {
+                    return $instance->created_at->timezone('Asia/Jakarta')->translatedFormat('d F Y H:i');
+                })
+                ->make(true);
+        }
+        return view('instances.index');
     }
 
     /**

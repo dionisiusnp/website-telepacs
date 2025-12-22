@@ -19,11 +19,7 @@ $(function () {
   }
 
   // Variable declaration for table
-  var dt_user_table = $('.datatables-series'),
-    statusObj = {
-
-    };
-
+  var dt_user_table = $('.datatables-series');
   // E-commerce Products datatable
 
   if (dt_user_table.length) {
@@ -35,12 +31,13 @@ $(function () {
         // columns according to JSON
         { data: 'id' },
         { data: 'id' },
-        { data: 'Series Number' },
-        { data: 'Modality' },
-        { data: 'Body Part' },
-        { data: 'Instance count' },
-        { data: 'Multiframe' },
-        { data: 'Series Data' },
+        { data: 'series_number' },
+        { data: 'modality' },
+        { data: 'series_description' },
+        { data: 'body_part_examined' },
+        { data: 'instance_count' },
+        { data: 'is_multiframe' },
+        { data: 'series_date' },
         { data: 'created_at' },
         { data: '' }
       ],
@@ -69,86 +66,67 @@ $(function () {
           searchable: false
         },
         {
-          // Product name and phone
           targets: 2,
-          responsivePriority: 1,
+          responsivePriority: 5,
           render: function (data, type, full, meta) {
-            var $name = full['name'],
-              $id = full['id'],
-              $phone = full['phone'],
-              $image = full['image'];
-            if ($image) {
-              // For Product image
-
-              var $output =
-                '<img src="' +
-                assetsPath +
-                '/img/ecommerce-images/' +
-                $image +
-                '" alt="Product-' +
-                $id +
-                '" class="rounded-2">';
-            } else {
-              // For Product badge
-              var stateNum = Math.floor(Math.random() * 6);
-              var states = ['success', 'danger', 'warning', 'info', 'dark', 'primary', 'secondary'];
-              var $state = states[stateNum],
-                $name = full['name'],
-                $initials = $name.match(/\b\w/g) || [];
-              $initials = (($initials.shift() || '') + ($initials.pop() || '')).toUpperCase();
-              $output = '<span class="avatar-initial rounded-2 bg-label-' + $state + '">' + $initials + '</span>';
-            }
-            // Creates full output for Product name and phone
-            var $row_output =
-              '<div class="d-flex justify-content-start align-items-center product-name">' +
-              '<div class="avatar-wrapper me-3">' +
-              '<div class="avatar rounded-2 bg-label-secondary">' +
-              $output +
-              '</div>' +
-              '</div>' +
-              '<div class="d-flex flex-column">' +
-              '<span class="text-nowrap text-heading fw-medium">' +
-              $name +
-              '</span>' +
-              '<small class="text-truncate d-none d-sm-block">' +
-              $phone +
-              '</small>' +
-              '</div>' +
-              '</div>';
-            return $row_output;
+            return '<span>' + full['series_number'] + '</span>';
           }
         },
         {
           // Email
-
           targets: 3,
           responsivePriority: 5,
           render: function (data, type, full, meta) {
-            return '<span>' + full['email'] + '</span>';
+            return '<span>' + full['modality'] + '</span>';
+          }
+        },
+        {
+          // Email
+          targets: 4,
+          responsivePriority: 5,
+          render: function (data, type, full, meta) {
+            return '<span>' + full['series_description'] + '</span>';
+          }
+        },
+        {
+          // Email
+          targets: 5,
+          responsivePriority: 5,
+          render: function (data, type, full, meta) {
+            return '<span>' + full['body_part_examined'] + '</span>';
+          }
+        },
+        {
+          // Email
+          targets: 6,
+          responsivePriority: 5,
+          render: function (data, type, full, meta) {
+            return '<span>' + full['instance_count'] + '</span>';
+          }
+        },
+        {
+          // Email
+          targets: 7,
+          responsivePriority: 5,
+          render: function (data, type, full, meta) {
+            return '<span>' + full['is_multiframe'] + '</span>';
+          }
+        },
+        {
+          // Email
+          targets: 8,
+          responsivePriority: 5,
+          render: function (data, type, full, meta) {
+            return '<span>' + full['series_date'] + '</span>';
           }
         },
         {
           // created_at
-          targets: 4,
+          targets: 9,
           render: function (data, type, full, meta) {
             var $created_at = full['created_at'];
 
             return '<span>' + $created_at + '</span>';
-          }
-        },
-        {
-          // Status
-          targets: -2,
-          render: function (data, type, full, meta) {
-            var $status = full['is_active'];
-
-            return (
-              '<span class="badge ' +
-              statusObj[$status].class +
-              '" text-capitalized>' +
-              statusObj[$status].title +
-              '</span>'
-            );
           }
         },
         {
@@ -158,13 +136,9 @@ $(function () {
           searchable: false,
           orderable: false,
           render: function (data, type, full, meta) {
-            var editUrl = '/series/' + full.id + '/edit';
-            var toggleUrl = '/series/' + full.id + '/status';
-            var viewUrl = '/series/' + full.id;
-            if (full.id > 1){
+            var viewUrl = '/studies/' + full.id;
             return (
               '<div class="d-inline-block text-nowrap">' +
-              '<a href="'+editUrl+'" class="btn btn-sm btn-icon"><i class="mdi mdi-pencil-outline"></i></a>' +
               '<button class="btn btn-sm btn-icon dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="mdi mdi-dots-vertical me-2"></i></button>' +
               '<div class="dropdown-menu dropdown-menu-end m-0">' +
               
@@ -172,9 +146,6 @@ $(function () {
               '</div>' +
               '</div>'
             );
-            } else {
-              return '';
-            }
           }
         }
       ],
@@ -192,7 +163,7 @@ $(function () {
       language: {
         sLengthMenu: '_MENU_',
         search: '',
-        searchPlaceholder: 'Search Series',
+        searchPlaceholder: 'Search Study',
         info: 'Displaying _START_ to _END_ of _TOTAL_ entries'
       },
       // Buttons with Dropdown
@@ -337,13 +308,6 @@ $(function () {
             }
           ]
         },
-        {
-          text: '<i class="mdi mdi-plus me-0 me-sm-1"></i><span class="d-none d-sm-inline-block">Add User</span>',
-          className: 'add-new btn btn-primary',
-          action: function () {
-            window.location.href = formAdd;
-          }
-        }
       ],
       // For responsive popup
       responsive: {
@@ -396,10 +360,7 @@ $(function () {
             column
               .data()
               .unique()
-              .sort()
-              .each(function (d, j) {
-                select.append('<option value="' + statusObj[d].title + '">' + statusObj[d].title + '</option>');
-              });
+              .sort();
           });
       }
     });

@@ -9,7 +9,6 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Services\SeriesService;
 use Yajra\DataTables\Facades\DataTables;
-use Symfony\Component\HttpFoundation\JsonResponse;
 
 
 
