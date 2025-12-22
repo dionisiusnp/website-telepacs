@@ -62,7 +62,7 @@
     </li>
 
     <li class="menu-item">
-      <a href="#!" class="menu-link">
+      <a href="{{ route('patients.index') }}" class="menu-link">
         <i class="menu-icon tf-icons mdi mdi-dots-horizontal"></i>
         <div data-i18n="Patients">Patients</div>
       </a>
@@ -75,17 +75,17 @@
       </a>
       <ul class="menu-sub">
         <li class="menu-item">
-          <a href="#!" class="menu-link">
+          <a href="{{ route('studies.index') }}" class="menu-link">
             <div data-i18n="Studies">Studies</div>
           </a>
         </li>
         <li class="menu-item">
-          <a href="#!" class="menu-link">
+          <a href="" class="menu-link">
             <div data-i18n="Series">Series</div>
           </a>
         </li>
         <li class="menu-item">
-          <a href="#!" class="menu-link">
+          <a href="{{ route('instances.index') }}" class="menu-link">
             <div data-i18n="Instances">Instances</div>
           </a>
         </li>
