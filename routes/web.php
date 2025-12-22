@@ -35,7 +35,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/settings/bulk-update', [SettingsController::class, 'bulkUpdate'])->name('settings.bulk-update');
     Route::resource('settings', SettingsController::class)->except(['index']);
     Route::resource('studies', StudyController::class);
-    Route::resource('instances', StudyController::class);
+    Route::resource('instances', InstanceController::class);
     Route::resource('/patients', PatientController::class);
     Route::resource('/series', SeriesController::class);
 

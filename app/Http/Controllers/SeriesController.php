@@ -40,6 +40,7 @@ class SeriesController extends Controller
      */
     public function show(Series $series)
     {
+        $series->load('study.patient.user', 'instances');
         return view('series.show', compact('series'));
     }
 }

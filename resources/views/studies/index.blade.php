@@ -21,7 +21,7 @@
                     <tr>
                         <th></th>
                         <th></th>
-                        <th>patient id</th>
+                        <th>Patient Name</th>
                         <th>study instance uid</th>
                         <th>study description</th>
                         <th>modality</th>

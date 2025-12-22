@@ -15,4 +15,9 @@ class Series extends Model
     {
         return $this->belongsTo(Study::class, 'study_id');
     }
+
+    public function instances()
+    {
+        return $this->hasMany(Instance::class);
+    }
 }

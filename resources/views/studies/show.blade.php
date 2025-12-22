@@ -18,6 +18,9 @@
                     <strong>Patient ID:</strong> {{ $study->patient_id }}
                 </div>
                 <div class="col-md-4">
+                    <strong>Patient Name:</strong> {{ optional($study->patient->user)->name ?? '-' }}
+                </div>
+                <div class="col-md-4">
                     <strong>Study UID:</strong> {{ $study->study_instance_uid }}
                 </div>
             </div>

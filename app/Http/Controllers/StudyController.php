@@ -24,7 +24,7 @@ class StudyController extends Controller
         // Kalau request AJAX (untuk DataTables), tetap jalankan logika lama
         if ($request->ajax()) {
             $query = Study::select(['id', 'patient_id', 'study_instance_uid', 'study_description', 'modality', 'study_date', 'source', 'uploaded_by', 'retention_status', 'created_at'])
-            ->with(['patient:id,name', 'uploadedBy:id,name'])
+            ->with(['patient.user:id,name', 'uploadedBy:id,name'])
             ->orderByDesc('created_at');
             return DataTables::of($query)
                     ->editColumn('created_at', function ($study) {
@@ -40,7 +40,7 @@ class StudyController extends Controller
      */
     public function show(Study $study)
     {
-        $study->load('patient', 'uploadedBy', 'series');
+        $study->load('patient.user', 'uploadedBy', 'series');
 
         return view('studies.detail', compact('study'));
     }

@@ -3,6 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\Patient;
+use App\Models\Study;
+use App\Models\Series;
+use App\Models\Instance;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -28,31 +32,39 @@ class UserSeeder extends Seeder
             ]
         );
 
-        // Create sample users for each role
-        User::factory()->doctor()->create([
-            'email' => 'doctor@telepacs',
-            'password' => Hash::make('doctortelepacs'),
+
+
+        // Create 2 users with patients and related studies/series/instances
+        $user1 = User::factory()->create([
+            'phone' => '08' . fake()->numerify('##########'),
+        ]);
+        $user2 = User::factory()->create([
+            'phone' => '08' . fake()->numerify('##########'),
         ]);
 
-        User::factory()->radiologist()->create([
-            'email' => 'radiologist@telepacs',
-            'password' => Hash::make('radtelepacs'),
+        $patient1 = Patient::factory()->complete()->create([
+            'user_id' => $user1->id,
+            'created_by' => 1,
+            'updated_by' => 1,
+        ]);
+        $patient2 = Patient::factory()->complete()->create([
+            'user_id' => $user2->id,
+            'created_by' => 1,
+            'updated_by' => 1,
         ]);
 
-        User::factory()->technician()->create([
-            'email' => 'technician@telepacs',
-            'password' => Hash::make('techtelepacs'),
-        ]);
-
-        User::factory()->patient()->create([
-            'email' => 'patient@telepacs',
-            'password' => Hash::make('patienttelepacs'),
-        ]);
-
-        // Create an inactive user
-        User::factory()->inactive()->create([
-            'email' => 'inactive@telepacs',
-            'password' => Hash::make('inactivetelepacs'),
-        ]);
+        // For each patient, create 3-5 studies with 3-5 series each, and 3-5 instances per series
+        foreach ([$patient1, $patient2] as $patient) {
+            $studies = Study::factory()->complete()->count(rand(3, 5))->create([
+                'patient_id' => $patient->id,
+                'uploaded_by' => 1,
+            ]);
+            foreach ($studies as $study) {
+                $series = Series::factory()->complete()->count(rand(3, 5))->create(['study_id' => $study->id]);
+                foreach ($series as $serie) {
+                    Instance::factory()->complete()->count(rand(3, 5))->create(['series_id' => $serie->id]);
+                }
+            }
+        }
     }
 }

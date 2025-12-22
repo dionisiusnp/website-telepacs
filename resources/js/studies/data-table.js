@@ -70,7 +70,7 @@ $(function () {
           targets: 2,
           responsivePriority: 5,
           render: function (data, type, full, meta) {
-            return '<span>' + full['patient_id'] + '</span>';
+            return '<span>' + (full.patient && full.patient.user ? full.patient.user.name : full.patient_id) + '</span>';
           }
         },
         {

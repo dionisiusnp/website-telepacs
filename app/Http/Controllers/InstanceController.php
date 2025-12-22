@@ -14,15 +14,19 @@ class InstanceController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()){
-            $query = Instance::select(['id', 'series_number', 'modality', 'series_description', 'body_part_examined', 'instance_count', 'is_multiframe', 'series_date', 'created_at'])
-            ->orderBy('series_number');
+            $query = Instance::select(['id', 'sop_instance_uid', 'instance_number', 'series_id', 'created_at'])
+            ->with('series')
+            ->orderBy('instance_number');
             return DataTables::of($query)
+                ->addColumn('series_number', function ($instance) {
+                    return $instance->series->series_number ?? '';
+                })
                 ->editColumn('created_at', function ($instance) {
                     return $instance->created_at->timezone('Asia/Jakarta')->translatedFormat('d F Y H:i');
                 })
                 ->make(true);
         }
-        return view('instances.index');
+        return view('instances.index', ['dataUrl' => route('instances.index')]);
     }
 
     /**
