@@ -21,8 +21,7 @@ $(function () {
   // Variable declaration for table
   var dt_user_table = $('.datatables-patients'),
     statusObj = {
-      1: { title: 'Active', class: 'bg-label-success' },
-      0: { title: 'InActive', class: 'bg-label-danger' }
+
     };
 
   // E-commerce Products datatable
@@ -159,16 +158,16 @@ $(function () {
           searchable: false,
           orderable: false,
           render: function (data, type, full, meta) {
-            var editUrl = '/users/' + full.id + '/edit';
-            var toggleUrl = '/users/' + full.id + '/status';
-            var viewUrl = '/users/' + full.id;
+            var editUrl = '/patients/' + full.id + '/edit';
+            var toggleUrl = '/patients/' + full.id + '/status';
+            var viewUrl = '/patients/' + full.id;
             if (full.id > 1){
             return (
               '<div class="d-inline-block text-nowrap">' +
               '<a href="'+editUrl+'" class="btn btn-sm btn-icon"><i class="mdi mdi-pencil-outline"></i></a>' +
               '<button class="btn btn-sm btn-icon dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="mdi mdi-dots-vertical me-2"></i></button>' +
               '<div class="dropdown-menu dropdown-menu-end m-0">' +
-              '<a href="'+toggleUrl+'" class="dropdown-item">' + (full.is_active ? "InActive" : "Active") + '</a>' +
+              
               '<a href="'+viewUrl+'" class="dropdown-item">Detail</a>' +
               '</div>' +
               '</div>'
