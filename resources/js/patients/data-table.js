@@ -19,11 +19,7 @@ $(function () {
   }
 
   // Variable declaration for table
-  var dt_user_table = $('.datatables-patients'),
-    statusObj = {
-
-    };
-
+  var dt_user_table = $('.datatables-patients');
   // E-commerce Products datatable
 
   if (dt_user_table.length) {
@@ -35,13 +31,12 @@ $(function () {
         // columns according to JSON
         { data: 'id' },
         { data: 'id' },
-        { data: 'Patient ID' },
-        { data: 'Patient Name' },
-        { data: 'Gender' },
-        { data: 'Date of Birth / Age' },
-        { data: 'FHIR Patient I' },
+        { data: 'patient_id' },
+        { data: 'name_dicom' },
+        { data: 'gender' },
+        { data: 'birth_date' },
+        { data: 'fhir_patient_id' },
         { data: 'created_at' },
-        { data: 'is_active' },
         { data: '' }
       ],
       columnDefs: [
@@ -69,86 +64,51 @@ $(function () {
           searchable: false
         },
         {
-          // Product name and phone
           targets: 2,
-          responsivePriority: 1,
+          responsivePriority: 5,
           render: function (data, type, full, meta) {
-            var $name = full['name'],
-              $id = full['id'],
-              $phone = full['phone'],
-              $image = full['image'];
-            if ($image) {
-              // For Product image
-
-              var $output =
-                '<img src="' +
-                assetsPath +
-                '/img/ecommerce-images/' +
-                $image +
-                '" alt="Product-' +
-                $id +
-                '" class="rounded-2">';
-            } else {
-              // For Product badge
-              var stateNum = Math.floor(Math.random() * 6);
-              var states = ['success', 'danger', 'warning', 'info', 'dark', 'primary', 'secondary'];
-              var $state = states[stateNum],
-                $name = full['name'],
-                $initials = $name.match(/\b\w/g) || [];
-              $initials = (($initials.shift() || '') + ($initials.pop() || '')).toUpperCase();
-              $output = '<span class="avatar-initial rounded-2 bg-label-' + $state + '">' + $initials + '</span>';
-            }
-            // Creates full output for Product name and phone
-            var $row_output =
-              '<div class="d-flex justify-content-start align-items-center product-name">' +
-              '<div class="avatar-wrapper me-3">' +
-              '<div class="avatar rounded-2 bg-label-secondary">' +
-              $output +
-              '</div>' +
-              '</div>' +
-              '<div class="d-flex flex-column">' +
-              '<span class="text-nowrap text-heading fw-medium">' +
-              $name +
-              '</span>' +
-              '<small class="text-truncate d-none d-sm-block">' +
-              $phone +
-              '</small>' +
-              '</div>' +
-              '</div>';
-            return $row_output;
+            return '<span>' + full['patient_id'] + '</span>';
           }
         },
         {
           // Email
-
           targets: 3,
           responsivePriority: 5,
           render: function (data, type, full, meta) {
-            return '<span>' + full['email'] + '</span>';
+            return '<span>' + full['name_dicom'] + '</span>';
+          }
+        },
+        {
+          // Email
+          targets: 4,
+          responsivePriority: 5,
+          render: function (data, type, full, meta) {
+            return '<span>' + full['gender'] + '</span>';
+          }
+        },
+        {
+          // Email
+          targets: 5,
+          responsivePriority: 5,
+          render: function (data, type, full, meta) {
+            return '<span>' + full['birth_date'] + '</span>';
+          }
+        },
+        {
+          // Email
+          targets: 6,
+          responsivePriority: 5,
+          render: function (data, type, full, meta) {
+            return '<span>' + full['fhir_patient_id'] + '</span>';
           }
         },
         {
           // created_at
-          targets: 4,
+          targets: 7,
           render: function (data, type, full, meta) {
             var $created_at = full['created_at'];
 
             return '<span>' + $created_at + '</span>';
-          }
-        },
-        {
-          // Status
-          targets: -2,
-          render: function (data, type, full, meta) {
-            var $status = full['is_active'];
-
-            return (
-              '<span class="badge ' +
-              statusObj[$status].class +
-              '" text-capitalized>' +
-              statusObj[$status].title +
-              '</span>'
-            );
           }
         },
         {
@@ -159,9 +119,7 @@ $(function () {
           orderable: false,
           render: function (data, type, full, meta) {
             var editUrl = '/patients/' + full.id + '/edit';
-            var toggleUrl = '/patients/' + full.id + '/status';
             var viewUrl = '/patients/' + full.id;
-            if (full.id > 1){
             return (
               '<div class="d-inline-block text-nowrap">' +
               '<a href="'+editUrl+'" class="btn btn-sm btn-icon"><i class="mdi mdi-pencil-outline"></i></a>' +
@@ -172,9 +130,6 @@ $(function () {
               '</div>' +
               '</div>'
             );
-            } else {
-              return '';
-            }
           }
         }
       ],
@@ -338,10 +293,10 @@ $(function () {
           ]
         },
         {
-          text: '<i class="mdi mdi-plus me-0 me-sm-1"></i><span class="d-none d-sm-inline-block">Add User</span>',
+          text: '<i class="mdi mdi-plus me-0 me-sm-1"></i><span class="d-none d-sm-inline-block">Upload DICOM</span>',
           className: 'add-new btn btn-primary',
           action: function () {
-            window.location.href = formAdd;
+            window.location.href = formUpload;
           }
         }
       ],
@@ -396,10 +351,7 @@ $(function () {
             column
               .data()
               .unique()
-              .sort()
-              .each(function (d, j) {
-                select.append('<option value="' + statusObj[d].title + '">' + statusObj[d].title + '</option>');
-              });
+              .sort();
           });
       }
     });

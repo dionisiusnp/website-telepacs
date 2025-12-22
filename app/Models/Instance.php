@@ -4,14 +4,15 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Instance extends Model
 {
-    use HasFactory;
-    protected $guarded = ['id', 'created_at', 'updated_at'];
+    use HasFactory, SoftDeletes;
+    protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
     public function series()
 {
-    return $this->belongsTo(\App\Models\Series::class);
+    return $this->belongsTo(Series::class, 'series_id');
 }
 }

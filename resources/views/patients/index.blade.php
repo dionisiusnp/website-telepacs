@@ -17,17 +17,17 @@
             </div>
         </div>
         <div class="card-datatable table-responsive">
-            <table class="datatables-patien table">
+            <table class="datatables-patients table">
                 <thead class="table-light">
                     <tr>
                         <th></th>
                         <th></th>
-                        <th>Patient ID</th>
-                        <th>Patient Name</th>
-                        <th>Gender</th>
-                        <th>Date of Birth / Age</th>
-                        <th>FHIR Patient ID</th>
-                        <th>Created Date</th>
+                        <th>patient id</th>
+                        <th>patient name</th>
+                        <th>gender</th>
+                        <th>date of birth/age</th>
+                        <th>fhir patient id</th>
+                        <th>created at</th>
                         <th>actions</th>
                     </tr>
                 </thead>

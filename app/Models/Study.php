@@ -4,15 +4,16 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Study extends Model
 {
-    use HasFactory;
-    protected $guarded = ['id', 'created_at', 'updated_at'];
+    use HasFactory, SoftDeletes;
+    protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
    public function patient()
 {
-    return $this->belongsTo(Patient::class);
+    return $this->belongsTo(Patient::class, 'patient_id');
 }
 
 public function uploadedBy()

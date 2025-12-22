@@ -33,24 +33,4 @@ class InstanceController extends Controller
     {
         return view('instances.show', compact('instance'));
     }
-
-    /**
-     * Remove the specified instance from storage.
-     */
-    public function destroy(Instance $instance)
-    {
-        try {
-            $instance->delete();
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Instance berhasil dihapus'
-            ]);
-        } catch (\Throwable $th) {
-            return response()->json([
-                'error' => true,
-                'message' => $th->getMessage()
-            ]);
-        }
-    }
 }

@@ -3,15 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Patient;
-use App\Models\User;
-use App\Http\Requests\PatientRequest;
-use App\Http\Requests\PatientUpdateRequest;
-use App\Http\Resources\PatientResource;
 use App\Services\PatientService;
 use Illuminate\Http\Request;
-use Pest\Support\View;
-use PHPUnit\Framework\Constraint\Operator;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Yajra\DataTables\Facades\DataTables;
 
 class PatientController extends Controller
@@ -27,7 +20,7 @@ class PatientController extends Controller
     {
         if ($request->ajax()) {
             $query = Patient::select(['id', 'patient_id', 'name_dicom', 'gender', 'birth_date', 'fhir_patient_id', 'created_at'])
-                ->orderBy('name_dicom');
+                ->orderByDesc('created_at');
             return DataTables::of($query)
                 ->editColumn('created_at', function ($patient) {
                     return $patient->created_at->timezone('Asia/Jakarta')->translatedFormat('d F Y H:i');
@@ -36,7 +29,7 @@ class PatientController extends Controller
         }
         return view('patients.index');
     }
-public function store(Request $request)
+    public function store(Request $request)
     {
         try {
             $patient = $this->patientService->store($request->toArray());

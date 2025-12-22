@@ -103,26 +103,10 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse ($activities as $activity)
-                    <tr>
-                        <td>{{ $activity->created_at->format('d M Y H:i') }}</td>
-                        <td>{{ $activity->user->name ?? '-' }}</td>
-                        <td>{{ $activity->description }}</td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="3" class="text-center text-muted">No activity found.</td>
-                    </tr>
-                @endforelse
+                
             </tbody>
         </table>
     </div>
-
-    @if(method_exists($activities, 'links'))
-        <div class="card-footer text-end">
-            {{ $activities->links() }}
-        </div>
-    @endif
 </div>
 
 @endsection

@@ -61,7 +61,7 @@
       </a>
     </li>
 
-    <li class="menu-item">
+    <li class="menu-item {{ request()->routeIs('patients.index') ? 'active' : '' }}">
       <a href="{{ route('patients.index') }}" class="menu-link">
         <i class="menu-icon tf-icons mdi mdi-dots-horizontal"></i>
         <div data-i18n="Patients">Patients</div>
