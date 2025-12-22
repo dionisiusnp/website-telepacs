@@ -13,22 +13,8 @@ use Illuminate\Support\Collection;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request)
-{
-    $patients = Patient::count();
-    $studies = Study::count();
-    $series = Series::count();
-    $instances = Instance::count();
-
-    $activities = new \Illuminate\Pagination\LengthAwarePaginator(
-        collect([]),
-        0,
-        10,
-        1,
-        ['path' => request()->url()]
-    );
-
-    return view('dashboard', compact('patients', 'studies', 'series', 'instances', 'activities'));
-}
-
+    public function index()
+    {
+        return view('dashboard');
+    }
 }
