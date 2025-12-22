@@ -13,7 +13,7 @@ class StudyController extends Controller
         $studies = Study::whereHas('patient', function ($query) {
             $query->where('user_id', auth('api')->id());
         })
-        ->with(['patient:id,name', 'uploadedBy:id,name'])
+        ->with(['patient.user:id,name', 'uploadedBy:id,name'])
         ->orderByDesc('created_at')
         ->paginate(20);
 
