@@ -68,27 +68,27 @@
       </a>
     </li>
 
-    <li class="menu-item">
-      <a href="javascript:void(0);" class="menu-link menu-toggle">
-        <i class="menu-icon tf-icons mdi mdi-dots-horizontal"></i>
-        <div data-i18n="Imaging">Imaging</div>
-      </a>
+     <li class="menu-item {{ request()->routeIs('studies.*') || request()->routeIs('series.*') || request()->routeIs('instances.*') ? 'active open' : '' }}">
+       <a href="javascript:void(0);" class="menu-link menu-toggle">
+         <i class="menu-icon tf-icons mdi mdi-dots-horizontal"></i>
+         <div data-i18n="Imaging">Imaging</div>
+       </a>
       <ul class="menu-sub">
-        <li class="menu-item">
-          <a href="{{ route('studies.index') }}" class="menu-link">
-            <div data-i18n="Studies">Studies</div>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a href="{{ route('series.index') }}" class="menu-link">
-            <div data-i18n="Series">Series</div>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a href="{{ route('instances.index') }}" class="menu-link">
-            <div data-i18n="Instances">Instances</div>
-          </a>
-        </li>
+         <li class="menu-item {{ request()->routeIs('studies.index') ? 'active' : '' }}">
+           <a href="{{ route('studies.index') }}" class="menu-link">
+             <div data-i18n="Studies">Studies</div>
+           </a>
+         </li>
+         <li class="menu-item {{ request()->routeIs('series.index') ? 'active' : '' }}">
+           <a href="{{ route('series.index') }}" class="menu-link">
+             <div data-i18n="Series">Series</div>
+           </a>
+         </li>
+         <li class="menu-item {{ request()->routeIs('instances.index') ? 'active' : '' }}">
+           <a href="{{ route('instances.index') }}" class="menu-link">
+             <div data-i18n="Instances">Instances</div>
+           </a>
+         </li>
       </ul>
     </li>
 
