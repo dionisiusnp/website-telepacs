@@ -1,0 +1,104 @@
+Date : 2026-01-06 04:27:37
+Directory : /Users/dionisiusnp/Sites/website-telepacs
+Total : 50 files,  3767 codes, 255 comments, 257 blanks, all 4279 lines
+
+Languages
++------------+------------+------------+------------+------------+------------+
+| language   | files      | code       | comment    | blank      | total      |
++------------+------------+------------+------------+------------+------------+
+| PHP        |         43 |      1,641 |        165 |        215 |      2,021 |
+| JavaScript |          5 |      1,117 |         90 |         42 |      1,249 |
+| JSON       |          2 |      1,009 |          0 |          0 |      1,009 |
++------------+------------+------------+------------+------------+------------+
+
+Directories
++-----------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                                                                  | files      | code       | comment    | blank      | total      |
++-----------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                                                                     |         50 |      3,767 |        255 |        257 |      4,279 |
+| . (Files)                                                                                                             |          2 |      1,009 |          0 |          0 |      1,009 |
+| app                                                                                                                   |         13 |        213 |        -68 |         30 |        175 |
+| app/Http                                                                                                              |          9 |        197 |        -68 |         26 |        155 |
+| app/Http/Controllers                                                                                                  |          9 |        197 |        -68 |         26 |        155 |
+| app/Http/Controllers (Files)                                                                                          |          5 |         93 |        -68 |          1 |         26 |
+| app/Http/Controllers/API                                                                                              |          4 |        104 |          0 |         25 |        129 |
+| app/Models                                                                                                            |          4 |         16 |          0 |          4 |         20 |
+| bootstrap                                                                                                             |          1 |          1 |          0 |          0 |          1 |
+| config                                                                                                                |          3 |         14 |         30 |         12 |         56 |
+| database                                                                                                              |         11 |        681 |        198 |         84 |        963 |
+| database/factories                                                                                                    |          5 |        522 |        150 |         55 |        727 |
+| database/migrations                                                                                                   |          5 |        136 |         45 |         25 |        206 |
+| database/seeders                                                                                                      |          1 |         23 |          3 |          4 |         30 |
+| resources                                                                                                             |         17 |      1,772 |         91 |        112 |      1,975 |
+| resources/js                                                                                                          |          5 |      1,117 |         90 |         42 |      1,249 |
+| resources/js/instances                                                                                                |          1 |         99 |          7 |          8 |        114 |
+| resources/js/patients                                                                                                 |          2 |        332 |         26 |         12 |        370 |
+| resources/js/series                                                                                                   |          1 |        339 |         28 |         11 |        378 |
+| resources/js/studies                                                                                                  |          1 |        347 |         29 |         11 |        387 |
+| resources/views                                                                                                       |         12 |        655 |          1 |         70 |        726 |
+| resources/views (Files)                                                                                               |          2 |        102 |          1 |         19 |        122 |
+| resources/views/instances                                                                                             |          2 |         60 |          0 |         13 |         73 |
+| resources/views/patients                                                                                              |          3 |        250 |          0 |         15 |        265 |
+| resources/views/series                                                                                                |          2 |        137 |          0 |         12 |        149 |
+| resources/views/studies                                                                                               |          3 |        106 |          0 |         11 |        117 |
+| routes                                                                                                                |          2 |         26 |          3 |         10 |         39 |
+| tests                                                                                                                 |          1 |         51 |          1 |          9 |         61 |
+| tests/Feature                                                                                                         |          1 |         51 |          1 |          9 |         61 |
++-----------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++-----------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| filename                                                                                                              | language   | code       | comment    | blank      | total      |
++-----------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| /Users/dionisiusnp/Sites/website-telepacs/app/Http/Controllers/API/AuthController.php                                 | PHP        |         26 |          0 |          7 |         33 |
+| /Users/dionisiusnp/Sites/website-telepacs/app/Http/Controllers/API/InstanceController.php                             | PHP        |         26 |          0 |          6 |         32 |
+| /Users/dionisiusnp/Sites/website-telepacs/app/Http/Controllers/API/SeriesController.php                               | PHP        |         26 |          0 |          6 |         32 |
+| /Users/dionisiusnp/Sites/website-telepacs/app/Http/Controllers/API/StudyController.php                                | PHP        |         26 |          0 |          6 |         32 |
+| /Users/dionisiusnp/Sites/website-telepacs/app/Http/Controllers/DashboardController.php                                | PHP        |          7 |          0 |          0 |          7 |
+| /Users/dionisiusnp/Sites/website-telepacs/app/Http/Controllers/InstanceController.php                                 | PHP        |          1 |        -22 |         -5 |        -26 |
+| /Users/dionisiusnp/Sites/website-telepacs/app/Http/Controllers/PatientController.php                                  | PHP        |         75 |          0 |          7 |         82 |
+| /Users/dionisiusnp/Sites/website-telepacs/app/Http/Controllers/SeriesController.php                                   | PHP        |          5 |        -25 |          1 |        -19 |
+| /Users/dionisiusnp/Sites/website-telepacs/app/Http/Controllers/StudyController.php                                    | PHP        |          5 |        -21 |         -2 |        -18 |
+| /Users/dionisiusnp/Sites/website-telepacs/app/Models/Instance.php                                                     | PHP        |          1 |          0 |          0 |          1 |
+| /Users/dionisiusnp/Sites/website-telepacs/app/Models/Series.php                                                       | PHP        |          5 |          0 |          1 |          6 |
+| /Users/dionisiusnp/Sites/website-telepacs/app/Models/Study.php                                                        | PHP        |          9 |          0 |          3 |         12 |
+| /Users/dionisiusnp/Sites/website-telepacs/app/Models/User.php                                                         | PHP        |          1 |          0 |          0 |          1 |
+| /Users/dionisiusnp/Sites/website-telepacs/bootstrap/app.php                                                           | PHP        |          1 |          0 |          0 |          1 |
+| /Users/dionisiusnp/Sites/website-telepacs/composer.json                                                               | JSON       |          1 |          0 |          0 |          1 |
+| /Users/dionisiusnp/Sites/website-telepacs/composer.lock                                                               | JSON       |      1,008 |          0 |          0 |      1,008 |
+| /Users/dionisiusnp/Sites/website-telepacs/config/app.php                                                              | PHP        |          3 |          0 |          1 |          4 |
+| /Users/dionisiusnp/Sites/website-telepacs/config/auth.php                                                             | PHP        |          4 |          0 |          1 |          5 |
+| /Users/dionisiusnp/Sites/website-telepacs/config/passport.php                                                         | PHP        |          7 |         30 |         10 |         47 |
+| /Users/dionisiusnp/Sites/website-telepacs/database/factories/InstanceFactory.php                                      | PHP        |        175 |         41 |         16 |        232 |
+| /Users/dionisiusnp/Sites/website-telepacs/database/factories/PatientFactory.php                                       | PHP        |         53 |         20 |          8 |         81 |
+| /Users/dionisiusnp/Sites/website-telepacs/database/factories/SeriesFactory.php                                        | PHP        |        127 |         35 |         13 |        175 |
+| /Users/dionisiusnp/Sites/website-telepacs/database/factories/StudyFactory.php                                         | PHP        |        111 |         36 |         13 |        160 |
+| /Users/dionisiusnp/Sites/website-telepacs/database/factories/UserFactory.php                                          | PHP        |         56 |         18 |          5 |         79 |
+| /Users/dionisiusnp/Sites/website-telepacs/database/migrations/2025_12_10_182705_create_oauth_auth_codes_table.php     | PHP        |         26 |          9 |          5 |         40 |
+| /Users/dionisiusnp/Sites/website-telepacs/database/migrations/2025_12_10_182706_create_oauth_access_tokens_table.php  | PHP        |         28 |          9 |          5 |         42 |
+| /Users/dionisiusnp/Sites/website-telepacs/database/migrations/2025_12_10_182707_create_oauth_refresh_tokens_table.php | PHP        |         24 |          9 |          5 |         38 |
+| /Users/dionisiusnp/Sites/website-telepacs/database/migrations/2025_12_10_182708_create_oauth_clients_table.php        | PHP        |         29 |          9 |          5 |         43 |
+| /Users/dionisiusnp/Sites/website-telepacs/database/migrations/2025_12_10_182709_create_oauth_device_codes_table.php   | PHP        |         29 |          9 |          5 |         43 |
+| /Users/dionisiusnp/Sites/website-telepacs/database/seeders/UserSeeder.php                                             | PHP        |         23 |          3 |          4 |         30 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/js/instances/data-table.js                                        | JavaScript |         99 |          7 |          8 |        114 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/js/patients/data-form.js                                          | JavaScript |          0 |          0 |          1 |          1 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/js/patients/data-table.js                                         | JavaScript |        332 |         26 |         11 |        369 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/js/series/data-table.js                                           | JavaScript |        339 |         28 |         11 |        378 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/js/studies/data-table.js                                          | JavaScript |        347 |         29 |         11 |        387 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/views/dashboard.blade.php                                         | PHP        |         95 |          1 |         13 |        109 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/views/instances/index.blade.php                                   | PHP        |         30 |          0 |          7 |         37 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/views/instances/show.blade.php                                    | PHP        |         30 |          0 |          6 |         36 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/views/patients/_create.blade.php                                  | PHP        |        140 |          0 |          8 |        148 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/views/patients/_edit.blade.php                                    | PHP        |         72 |          0 |          3 |         75 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/views/patients/index.blade.php                                    | PHP        |         38 |          0 |          4 |         42 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/views/series/index.blade.php                                      | PHP        |         40 |          0 |          4 |         44 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/views/series/show.blade.php                                       | PHP        |         97 |          0 |          8 |        105 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/views/studies/_create.blade.php                                   | PHP        |          0 |          0 |         -1 |         -1 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/views/studies/index.blade.php                                     | PHP        |         41 |          0 |          4 |         45 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/views/studies/show.blade.php                                      | PHP        |         65 |          0 |          8 |         73 |
+| /Users/dionisiusnp/Sites/website-telepacs/resources/views/welcome.blade.php                                           | PHP        |          7 |          0 |          6 |         13 |
+| /Users/dionisiusnp/Sites/website-telepacs/routes/api.php                                                              | PHP        |         17 |          3 |          7 |         27 |
+| /Users/dionisiusnp/Sites/website-telepacs/routes/web.php                                                              | PHP        |          9 |          0 |          3 |         12 |
+| /Users/dionisiusnp/Sites/website-telepacs/tests/Feature/ApiLoginTest.php                                              | PHP        |         51 |          1 |          9 |         61 |
+| Total                                                                                                                 |            |      3,767 |        255 |        257 |      4,279 |
++-----------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
