@@ -4,6 +4,9 @@
 
 'use strict';
 
+// Variables
+var formUpload = "{{ route('patients.create') }}";
+
 // Datatable (jquery)
 $(function () {
   let borderColor, bodyBg, headingColor;
